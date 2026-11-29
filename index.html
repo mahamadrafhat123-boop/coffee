@@ -7,25 +7,25 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
         
-        body { background-color: #121212; color: #e0e0e0; line-height: 1.6; padding-bottom: 80px; }
+        body { background-color: #f6f8f7; color: #1f2933; line-height: 1.6; padding-bottom: 90px; }
 
         /* Splash Screen */
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-            background-color: #0d0d0d; display: flex; flex-direction: column;
+            background-color: #0e0e0e; display: flex; flex-direction: column;
             justify-content: center; align-items: center; z-index: 9999;
             transition: opacity 0.5s ease, visibility 0.5s ease;
         }
         #splash-screen .splash-logo {
-            width: 220px; height: 220px; border-radius: 12px; object-fit: cover;
-            box-shadow: 0 0 25px rgba(44, 94, 59, 0.6);
+            width: 210px; height: 210px; border-radius: 16px; object-fit: cover;
+            box-shadow: 0 0 28px rgba(37, 211, 102, 0.35);
             border: 3px solid #2c5e3b;
             animation: pulse 2s infinite ease-in-out;
         }
-        #splash-screen .splash-text { margin-top: 20px; font-size: 1.1rem; font-weight: bold; color: #e0e0e0; }
+        #splash-screen .splash-text { margin-top: 20px; font-size: 1.1rem; font-weight: bold; color: #e5e7eb; }
         
         .loading-bar {
-            width: 150px; height: 4px; background-color: #222; border-radius: 10px;
+            width: 150px; height: 4px; background-color: #242424; border-radius: 10px;
             overflow: hidden; margin-top: 12px; position: relative;
         }
         .loading-bar::after {
@@ -36,17 +36,19 @@
         @keyframes loadingSlide { 0% { left: -40%; } 50% { left: 100%; } 100% { left: -40%; } }
         @keyframes pulse { 0% { transform: scale(0.98); } 50% { transform: scale(1.03); } 100% { transform: scale(0.98); } }
 
-        /* Header Area with Logo Background */
+        /* Sleek Black Header Area */
         header { 
             position: relative; 
             width: 100%; 
             text-align: center; 
-            padding: 45px 15px; 
-            min-height: 420px;
+            padding: 28px 14px 32px; 
+            min-height: 350px;
             overflow: hidden;
-            border-bottom: 1px solid #2a2a2a; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.7); 
-            background: linear-gradient(rgba(18, 18, 18, 0.75), rgba(18, 18, 18, 0.75)), url('msh.logo.jpg');
+            border-bottom: 1px solid #222222; 
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); 
+            background: linear-gradient(rgba(10, 10, 10, 0.84), rgba(14, 14, 14, 0.96)), url('msh.logo.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -59,18 +61,18 @@
             position: relative; 
             z-index: 2; 
             width: 100%;
-            max-width: 850px;
+            max-width: 900px;
             margin: 0 auto;
         }
         
         .hero .brand-logo { 
-            width: 95px; 
-            height: 95px; 
-            border-radius: 10px; 
+            width: 92px; 
+            height: 92px; 
+            border-radius: 16px; 
             object-fit: cover; 
             display: block; 
-            margin: 0 auto 8px; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5); 
+            margin: 0 auto 10px; 
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65); 
             border: 2px solid #2c5e3b; 
         }
 
@@ -79,53 +81,51 @@
             display: flex;
             justify-content: center;
             gap: 6px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
         }
         .lang-btn {
-            background: rgba(26, 26, 26, 0.9);
-            color: #ccc;
-            border: 1px solid #2c5e3b;
-            padding: 4px 10px;
+            background: rgba(28, 28, 28, 0.9);
+            color: #d1d5db;
+            border: 1px solid #2e2e2e;
+            padding: 5px 12px;
             border-radius: 15px;
             font-size: 0.8rem;
+            font-weight: 600;
             cursor: pointer;
             transition: 0.2s;
         }
         .lang-btn.active, .lang-btn:hover {
             background: #2c5e3b;
-            color: white;
+            color: #ffffff;
             border-color: #25D366;
         }
 
         /* Search Container */
-        .search-container { max-width: 500px; margin: 10px auto; padding: 0 15px; }
+        .search-container { max-width: 500px; margin: 12px auto 16px; padding: 0 8px; }
         
         .search-box-wrapper, .glow-wrapper {
             position: relative;
             border-radius: 25px;
             padding: 2px;
-            background: rgba(26, 26, 26, 0.85);
+            background: transparent;
         }
 
         .search-box-wrapper::before, .glow-wrapper::before {
             content: '';
             position: absolute;
-            top: -2px; left: -2px; right: -2px; bottom: -2px;
-            border-radius: 27px;
-            background: linear-gradient(45deg, #25D366, #00ff88, #114b27, #25D366);
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, #25D366, #16a34a, #6ee7a8, #25D366);
             background-size: 400%;
             z-index: -1;
             opacity: 0;
             transition: opacity 0.3s ease-in-out;
         }
 
-        .search-box-wrapper:focus-within::before {
-            opacity: 1;
-            animation: glowingBorder 3s linear infinite;
-        }
-
-        .glow-wrapper.active::before, .glow-wrapper:hover::before {
+        .search-box-wrapper:focus-within::before,
+        .glow-wrapper.active::before,
+        .glow-wrapper:hover::before {
             opacity: 1;
             animation: glowingBorder 3s linear infinite;
         }
@@ -137,343 +137,271 @@
         }
 
         .search-box { 
-            width: 100%; padding: 10px 18px; border: 1px solid #2c5e3b; 
-            background: #1a1a1a; color: #fff; border-radius: 25px; 
+            width: 100%; padding: 11px 18px; border: 1px solid #2d3e33; 
+            background: rgba(24, 24, 24, 0.95); color: #ffffff; border-radius: 25px; 
             font-size: 0.95rem; outline: none; transition: 0.3s; 
         }
-        .search-box:focus { border-color: transparent; }
+        .search-box::placeholder { color: #9ca3af; }
+        .search-box:focus { border-color: transparent; background: #141414; }
 
-        /* Navigation & Buttons Style */
+        /* Category Navigation */
         nav { 
             display: flex; 
             justify-content: center; 
-            gap: 6px; 
-            margin-top: 12px; 
+            gap: 8px; 
+            margin-top: 10px; 
             flex-wrap: wrap; 
-            padding: 0 5px; 
+            padding: 0 4px; 
         }
         
-        .glow-wrapper {
-            border-radius: 20px;
-            display: inline-block;
-        }
+        .cat-glow { border-radius: 16px; display: inline-flex; }
 
-        nav button, .admin-toggle-btn, .delivery-nav-btn { 
-            padding: 6px 12px; font-weight: bold; border: 1px solid #2c5e3b; 
-            background: rgba(26, 26, 26, 0.85); color: #e0e0e0; border-radius: 20px; 
-            cursor: pointer; transition: 0.2s; font-size: 0.85rem; backdrop-filter: blur(4px); 
-            width: 100%;
-        }
-        
-        nav button.active, .admin-toggle-btn:hover, .delivery-nav-btn:hover { 
-            background: #2c5e3b; color: white; border-color: #25D366; 
-        }
-        
-        .delivery-nav-btn { color: #a3e0b5; }
-        .delivery-nav-btn strong { color: #f39c12; }
-
-        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
-        
-        /* Delivery Pricing Info Section */
-        .delivery-info-section { display: none; background: #1a1a1a; padding: 25px; border-radius: 12px; border: 1px solid #25D366; margin-bottom: 30px; animation: fadeIn 0.4s ease-in-out; }
-        .delivery-info-section.active { display: block; }
-        .delivery-info-section h3 { color: #25D366; margin-bottom: 15px; text-align: center; }
-        .city-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 15px; }
-        .city-item { background: #242424; padding: 12px; border-radius: 8px; border: 1px solid #333; display: flex; justify-content: space-between; font-size: 0.95rem; }
-        .city-item span:last-child { color: #27ae60; font-weight: bold; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Admin Panel Section */
-        .admin-section { display: none; margin-bottom: 30px; }
-        .admin-section.active { display: block; }
-        .add-product-form { background: #1a1a1a; padding: 25px; border-radius: 12px; border: 1px solid #2a2a2a; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #25D366; }
-        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #333; background: #262626; color: #fff; border-radius: 6px; font-size: 1rem; }
-
-        .btn-submit { background: #2c5e3b; color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1.1rem; transition: 0.2s; }
-        .btn-submit:hover { background: #21472c; }
-        .btn-submit:disabled { background: #555; cursor: not-allowed; }
-
-        .products-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
-        
-        /* Product Card Layout */
-        .product-card { 
-            border: 1px solid rgba(155, 89, 182, 0.3); 
-            border-radius: 16px; 
-            padding: 12px 20px; 
-            background: rgba(75, 44, 99, 0.25); 
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2); 
-            display: flex; 
-            flex-direction: row-reverse; 
-            align-items: center; 
-            justify-content: space-between;
-            gap: 15px; 
-            text-align: right; 
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-        html[dir="ltr"] .product-card {
-            flex-direction: row;
-            text-align: left;
-        }
-        .product-card:hover {
-            transform: translateY(-2px);
-            background: rgba(75, 44, 99, 0.4);
-        }
-
-        .product-clickable {
-            display: flex;
-            flex-direction: row-reverse;
-            align-items: center;
-            gap: 15px;
-            flex: 1;
-        }
-        html[dir="ltr"] .product-clickable {
-            flex-direction: row;
-        }
-
-        .product-img-wrapper {
-            background: transparent;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .product-card img { 
-            width: 70px; 
-            height: 110px; 
-            object-fit: contain; 
-            border-radius: 6px; 
-        }
-
-        .product-info { 
-            flex: 1; 
-            display: flex;
-            flex-direction: column; 
-        }
-        html[dir="rtl"] .product-info { text-align: right; }
-        html[dir="ltr"] .product-info { text-align: left; }
-        
-        .product-card h4 { 
-            color: #ffffff; 
-            margin-bottom: 6px; 
-            font-size: 1.1rem; 
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        
-        .product-card .price { 
-            color: #2ecc71; 
-            font-weight: bold; 
-            font-size: 0.95rem; 
-        }
-
-        .btn-cart { 
-            background-color: #2c5e3b; 
-            color: #ffffff; 
-            border: none; 
-            padding: 8px 18px; 
-            border-radius: 20px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            font-size: 0.85rem; 
-            transition: 0.2s;
-            box-shadow: 0 2px 5px rgba(44, 94, 59, 0.3);
-            flex-shrink: 0;
-            z-index: 2;
-        }
-        .btn-cart:hover {
-            background-color: #21472c;
-        }
-
-        .btn-delete { background: #c0392b; color: white; border: none; padding: 4px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 0.75rem; display: none; margin-top: 5px; }
-        .product-card.admin-mode .btn-delete { display: block; }
-
-        /* Modal Styles for Product Details */
-        #productModal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.85);
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-        .modal-content {
-            background: #121212;
-            color: #111111;
-            padding: 15px 20px 25px 20px;
-            border-radius: 16px;
-            max-width: 520px;
-            width: 100%;
-            position: relative;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.6);
-            border: 1px solid #2c5e3b;
-            max-height: 95vh;
+        .nav-btn { 
             display: flex;
             flex-direction: column;
             align-items: center;
-            overflow-y: auto;
+            justify-content: center;
+            gap: 5px;
+            min-width: 78px;
+            padding: 9px 11px;
+            font-weight: bold; 
+            border: 1px solid #2a332d; 
+            background: rgba(24, 24, 24, 0.9); 
+            color: #e5e7eb; 
+            border-radius: 14px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            font-size: 0.8rem; 
+            backdrop-filter: blur(6px);
+        }
+
+        .nav-btn .cat-icon {
+            width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
+            color: #34d399;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .nav-btn .cat-icon svg { width: 24px; height: 24px; }
+        .nav-btn .cat-label { line-height: 1.25; white-space: nowrap; }
+        .nav-btn.active, .nav-btn:hover { background: #2c5e3b; color: #ffffff; border-color: #25D366; }
+        .nav-btn.active .cat-icon, .nav-btn:hover .cat-icon { color: #ffffff; transform: scale(1.08); }
+
+        /* Delivery Pill */
+        .delivery-pill-wrap { display: flex; justify-content: center; margin-top: 16px; }
+        .delivery-nav-btn { 
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 8px 18px; font-weight: 600; 
+            border: 1px solid rgba(37, 211, 102, 0.45); 
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.14), rgba(44, 94, 59, 0.25)); 
+            color: #e5e7eb; border-radius: 999px; cursor: pointer; 
+            transition: 0.25s; font-size: 0.85rem; backdrop-filter: blur(6px);
+        }
+        .delivery-nav-btn:hover { background: #2c5e3b; color: #ffffff; border-color: #25D366; transform: translateY(-1px); }
+        .delivery-nav-btn .truck-svg { width: 18px; height: 18px; color: #34d399; flex-shrink: 0; }
+        .delivery-nav-btn .free-chip { background: #25D366; color: #0b1f12; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+        .delivery-nav-btn .chevron { font-size: 0.75rem; color: #a7f3d0; transition: transform 0.25s ease; }
+        .delivery-nav-btn.open .chevron { transform: rotate(180deg); }
+
+        .container { max-width: 960px; margin: 24px auto; padding: 0 14px; }
+        
+        /* Delivery Section */
+        .delivery-info-section { 
+            display: none; background: #ffffff; border-radius: 20px; 
+            border: 1px solid #d7e8dc; margin-bottom: 26px; overflow: hidden;
+            box-shadow: 0 10px 28px rgba(44, 94, 59, 0.09); animation: fadeIn 0.35s ease-out; 
+        }
+        .delivery-info-section.active { display: block; }
+        .delivery-banner-top {
+            background: linear-gradient(135deg, #121815, #1f472d); color: #ffffff;
+            padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .delivery-banner-left { display: flex; align-items: center; gap: 12px; }
+        .delivery-icon-circle {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: rgba(37, 211, 102, 0.18); border: 1px solid rgba(37, 211, 102, 0.4);
+            display: flex; align-items: center; justify-content: center; color: #34d399; flex-shrink: 0;
+        }
+        .delivery-banner-text h3 { font-size: 1.05rem; color: #ffffff; margin-bottom: 2px; }
+        .delivery-banner-text p { font-size: 0.84rem; color: #cbd5e1; }
+        .delivery-free-badge { background: #25D366; color: #0b1f12; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
+        .delivery-body { padding: 16px 18px 20px; }
+        .city-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+        .city-item { 
+            background: #f7faf8; padding: 11px 13px; border-radius: 12px; border: 1px solid #e3eee7; 
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            font-size: 0.9rem; color: #1f2933; transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .city-item:hover { border-color: #a7d7b8; transform: translateY(-1px); }
+        .city-name { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+        .city-pin { width: 15px; height: 15px; color: #2c5e3b; flex-shrink: 0; }
+        .city-price-tag { background: #e6f7ec; color: #15803d; border: 1px solid #bbf7d0; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 2-Column Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+        
+        .product-card { 
+            position: relative; border: 1px solid #e4ece6; border-radius: 18px; 
+            padding: 12px; background: #ffffff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.045); 
+            display: flex; flex-direction: column; justify-content: space-between;
+            gap: 8px; cursor: pointer; opacity: 0; transform: translateY(28px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .product-card.fade-in-visible { opacity: 1; transform: translateY(0); }
+        .product-card.fade-in-visible:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(44, 94, 59, 0.11); border-color: #b7d8c2; }
+
+        .product-clickable { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; flex: 1; }
+
+        .product-img-wrapper {
+            position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 195px;
+            background: #ffffff; border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; overflow: hidden; padding: 6px; isolation: isolate;
+        }
+        .product-img-wrapper::after {
+            content: ''; position: absolute; inset: 0; border-radius: 12px;
+            box-shadow: inset 0 0 14px 8px #ffffff; pointer-events: none; z-index: 2;
+        }
+        .product-card img { 
+            width: 100%; height: 100%; object-fit: contain; border-radius: 6px;
+            filter: brightness(1.09) contrast(1.14); mix-blend-mode: multiply;
+        }
+        .product-card h4 { color: #1a241d; font-size: 0.98rem; font-weight: 700; line-height: 1.35; text-align: center; width: 100%; word-break: break-word; padding: 0 2px; }
+
+        .product-footer {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; padding-top: 8px; margin-top: 2px; border-top: 1px solid #eef3f0;
+        }
+        .product-card .price { color: #15803d; font-weight: 800; font-size: 0.94rem; line-height: 1.2; }
+
+        .btn-cart-icon { 
+            background: linear-gradient(135deg, #2c5e3b, #1f8a4c); color: #ffffff; border: none; 
+            width: 40px; height: 40px; border-radius: 12px; cursor: pointer; 
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(44, 94, 59, 0.25); flex-shrink: 0; z-index: 2;
+        }
+        .btn-cart-icon svg { width: 20px; height: 20px; }
+        .btn-cart-icon:hover { background: linear-gradient(135deg, #21472c, #166534); transform: scale(1.07); }
+        .btn-cart-icon:active { transform: scale(0.94); }
+
+        /* Product Details Modal */
+        #productModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 20, 0.65); backdrop-filter: blur(4px);
+            z-index: 10000; justify-content: center; align-items: center; padding: 15px;
+        }
+        .modal-content {
+            background: #ffffff; color: #1f2933; padding: 18px 20px 22px 20px;
+            border-radius: 18px; max-width: 500px; width: 100%; position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18); border: 1px solid #d9e6dd;
+            max-height: 92vh; display: flex; flex-direction: column; align-items: center; overflow-y: auto;
         }
         html[dir="rtl"] .modal-content { text-align: right; }
         html[dir="ltr"] .modal-content { text-align: left; }
 
-        .modal-content img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            max-height: 380px;
-            object-fit: contain;
-            margin: 0 auto 10px auto;
-            border-radius: 12px;
-            background: #ffffff;
-            padding: 0;
-            border: none;
-            box-shadow: none;
-            order: -3;
+        .modal-img-frame {
+            position: relative; width: 100%; max-height: 340px; aspect-ratio: 1 / 1;
+            background: #ffffff; border-radius: 12px; margin: 0 auto 12px auto;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+            isolation: isolate; order: -3;
         }
+        .modal-img-frame::after {
+            content: ''; position: absolute; inset: 0; border-radius: 12px;
+            box-shadow: inset 0 0 16px 8px #ffffff; pointer-events: none; z-index: 2;
+        }
+        .modal-img-frame img { width: 100%; height: 100%; object-fit: contain; filter: brightness(1.09) contrast(1.14); mix-blend-mode: multiply; }
         
-        .modal-content h3 {
-            color: #ffffff;
-            font-size: 1.4rem;
-            margin-bottom: 6px;
-            width: 100%;
-            order: -2;
-            text-align: center;
-        }
-        .modal-content .modal-price {
-            color: #27ae60;
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 12px;
-            width: 100%;
-            order: -1;
-            text-align: center;
-        }
-        
+        .modal-content h3 { color: #1a241d; font-size: 1.35rem; margin-bottom: 6px; width: 100%; order: -2; text-align: center; }
+        .modal-content .modal-price { color: #15803d; font-size: 1.2rem; font-weight: bold; margin-bottom: 12px; width: 100%; order: -1; text-align: center; }
         .modal-content .modal-benefits {
-            font-size: 1.05rem;
-            color: #111111;
-            background: #ffffff;
-            padding: 15px;
-            border-radius: 10px;
-            border: none;
-            white-space: pre-line;
-            line-height: 1.8;
-            margin-bottom: 20px;
-            max-height: 220px;
-            overflow-y: auto;
-            width: 100%;
-            scrollbar-width: thin;
-            scrollbar-color: #25D366 #222;
+            font-size: 1rem; color: #2b3830; background: #f5f8f6; padding: 14px;
+            border-radius: 12px; border: 1px solid #e3ece6; white-space: pre-line;
+            line-height: 1.8; margin-bottom: 18px; max-height: 220px; overflow-y: auto;
+            width: 100%; scrollbar-width: thin; scrollbar-color: #2c5e3b #e4ebe6;
         }
-        .modal-content .modal-benefits::-webkit-scrollbar { width: 8px; }
-        .modal-content .modal-benefits::-webkit-scrollbar-track { background: #222; border-radius: 4px; }
-        .modal-content .modal-benefits::-webkit-scrollbar-thumb { background: #25D366; border-radius: 4px; }
-
         html[dir="rtl"] .modal-content .modal-benefits { text-align: right; }
         html[dir="ltr"] .modal-content .modal-benefits { text-align: left; }
 
-        .close-modal-btn {
-            background: #c0392b;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 5px;
-            width: 100%;
-            font-size: 1rem;
-        }
+        .close-modal-btn { background: #e11d48; color: #ffffff; border: none; padding: 11px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; margin-top: 5px; width: 100%; font-size: 1rem; }
 
-        /* Cart Modal / Drawer Styles */
+        /* Cart Modal */
         #cartModal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.8);
-            z-index: 10001;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 20, 0.65); backdrop-filter: blur(4px);
+            z-index: 10001; justify-content: center; align-items: center; padding: 15px;
         }
         .cart-modal-content {
-            background: #181818;
-            color: #e0e0e0;
-            padding: 25px;
-            border-radius: 16px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.7);
-            border: 1px solid #25D366;
-            max-height: 90vh;
-            overflow-y: auto;
+            background: #ffffff; color: #1f2933; padding: 24px 20px; border-radius: 18px;
+            max-width: 500px; width: 100%; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+            border: 1px solid #cce3d3; max-height: 90vh; overflow-y: auto;
         }
         html[dir="rtl"] .cart-modal-content { text-align: right; }
         html[dir="ltr"] .cart-modal-content { text-align: left; }
 
-        .cart-modal-content h3 { color: #25D366; margin-bottom: 15px; text-align: center; }
-        .cart-items-list { max-height: 200px; overflow-y: auto; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
-        .cart-item-row { display: flex; justify-content: space-between; align-items: center; background: #222; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+        .cart-modal-content h3 { color: #2c5e3b; margin-bottom: 15px; text-align: center; }
+        .cart-items-list { max-height: 200px; overflow-y: auto; margin-bottom: 15px; border-bottom: 1px solid #e4ece6; padding-bottom: 10px; }
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; background: #f5f8f6; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.9rem; border: 1px solid #e4ece6; }
         .qty-controls { display: flex; align-items: center; gap: 8px; }
-        .qty-btn { background: #2c5e3b; color: white; border: none; width: 26px; height: 26px; border-radius: 50%; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .qty-btn { background: #2c5e3b; color: #ffffff; border: none; width: 26px; height: 26px; border-radius: 50%; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .qty-btn:hover { background: #21472c; }
         
         .customer-form-group { margin-bottom: 12px; }
-        .customer-form-group label { display: block; margin-bottom: 4px; color: #25D366; font-size: 0.9rem; font-weight: bold; }
-        .customer-form-group input { width: 100%; padding: 10px; background: #262626; border: 1px solid #333; color: white; border-radius: 6px; font-size: 0.95rem; outline: none; }
-        .customer-form-group input:focus { border-color: #25D366; }
+        .customer-form-group label { display: block; margin-bottom: 4px; color: #2c5e3b; font-size: 0.9rem; font-weight: bold; }
+        .customer-form-group input { width: 100%; padding: 10px; background: #f9fbfa; border: 1px solid #d0ddd4; color: #1f2933; border-radius: 8px; font-size: 0.95rem; outline: none; }
+        .customer-form-group input:focus { border-color: #2c5e3b; background: #ffffff; }
 
         .checkout-actions { display: flex; gap: 10px; margin-top: 15px; }
-        .btn-confirm-order { background: #25D366; color: #121212; border: none; padding: 12px; border-radius: 8px; font-weight: bold; flex: 1; cursor: pointer; font-size: 1rem; transition: 0.2s; }
-        .btn-confirm-order:hover { background: #20b858; }
-        .btn-close-cart { background: #c0392b; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-confirm-order { background: #25D366; color: #ffffff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; flex: 1; cursor: pointer; font-size: 0.98rem; transition: 0.2s; }
+        .btn-confirm-order:hover { background: #1fb858; }
+        .btn-close-cart { background: #e11d48; color: #ffffff; border: none; padding: 12px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; }
 
-        .reviews-section { margin: 50px 0; background: #1a1a1a; padding: 30px 20px; border-radius: 15px; border: 1px solid #2a2a2a; }
-        .reviews-section h3 { text-align: center; color: #25D366; margin-bottom: 25px; }
-        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
-        .review-card { background: #242424; padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); border: 1px solid #333; }
-        html[dir="rtl"] .review-card { text-align: right; }
-        html[dir="ltr"] .review-card { text-align: left; }
-        
-        .review-card .stars, option { color: #ffcc00 !important; }
-        .review-card .stars { font-size: 1.2rem; margin-bottom: 5px; text-shadow: 0 0 6px rgba(255, 204, 0, 0.5); }
-        .review-card p { font-size: 0.9rem; color: #ccc; }
-        .review-card h5 { margin-top: 10px; color: #25D366; }
-        html[dir="rtl"] .review-card h5 { text-align: left; }
-        html[dir="ltr"] .review-card h5 { text-align: right; }
+        /* Bottom Cart Bar */
+        .cart-bar { 
+            position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; color: #1f2933; 
+            padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; 
+            z-index: 99; border-top: 1px solid #dce6df; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06); font-weight: 600;
+        }
+        .cart-bar button { background: #2c5e3b; color: #ffffff; border: none; padding: 9px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .cart-bar button:hover { background: #21472c; }
 
-        .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #182e1e; color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 99; border-top: 1px solid #2c5e3b; }
-        .cart-bar button { background: #25D366; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+        /* Floating Buttons & Chat Box */
+        .floating-buttons { position: fixed; bottom: 76px; right: 16px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+        html[dir="ltr"] .floating-buttons { right: auto; left: 16px; }
+        .call-btn { background: #f59e0b; color: #ffffff; border: none; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; font-size: 1.35rem; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); text-decoration: none; display: flex; align-items: center; justify-content: center; }
+        .chat-btn { background: #2c5e3b; color: #ffffff; border: none; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; font-size: 1.45rem; box-shadow: 0 6px 16px rgba(44, 94, 59, 0.35); }
 
-        .floating-buttons { position: fixed; bottom: 70px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
-        html[dir="ltr"] .floating-buttons { right: auto; left: 20px; }
-        
-        .call-btn { background: #e67e22; color: white; border: none; width: 55px; height: 55px; border-radius: 50%; cursor: pointer; font-size: 1.4rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5); text-decoration: none; display: flex; align-items: center; justify-content: center; }
-        .chat-btn { background: #2c5e3b; color: white; border: none; width: 55px; height: 55px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-
-        .chat-box { display: none; position: absolute; bottom: 65px; right: 0; width: 310px; height: 420px; background: #1a1a1a; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.6); flex-direction: column; overflow: hidden; border: 1px solid #333; }
+        .chat-box { display: none; position: absolute; bottom: 64px; right: 0; width: 300px; height: 400px; background: #ffffff; border-radius: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16); flex-direction: column; overflow: hidden; border: 1px solid #dce6df; }
         html[dir="ltr"] .chat-box { right: auto; left: 0; }
-        
-        .chat-header { background: #2c5e3b; color: white; padding: 12px; font-weight: bold; text-align: center; }
-        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px; }
-        .msg { padding: 8px 12px; border-radius: 10px; max-width: 85%; }
-        .msg.bot { background: #2a2a2a; align-self: flex-start; color: #e0e0e0; border: 1px solid #3a3a3a; }
-        .msg.user { background: #2c5e3b; color: white; align-self: flex-end; }
-        .chat-input { display: flex; border-top: 1px solid #333; background: #222; }
-        .chat-input input { flex: 1; padding: 10px; border: none; outline: none; background: transparent; color: #fff; }
-        .chat-input button { background: #2c5e3b; color: white; border: none; padding: 0 15px; cursor: pointer; font-weight: bold; }
+        .chat-header { background: #2c5e3b; color: #ffffff; padding: 12px; font-weight: bold; text-align: center; }
+        .chat-messages { flex: 1; padding: 12px; overflow-y: auto; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px; background: #f8faf9; }
+        .msg { padding: 8px 12px; border-radius: 12px; max-width: 85%; }
+        .msg.bot { background: #ffffff; align-self: flex-start; color: #1f2933; border: 1px solid #e2e8e4; }
+        .msg.user { background: #2c5e3b; color: #ffffff; align-self: flex-end; }
+        .chat-input { display: flex; border-top: 1px solid #e2e8e4; background: #ffffff; }
+        .chat-input input { flex: 1; padding: 10px 12px; border: none; outline: none; background: transparent; color: #1f2933; }
+        .chat-input button { background: #2c5e3b; color: #ffffff; border: none; padding: 0 15px; cursor: pointer; font-weight: bold; }
 
         @keyframes blink {
             0% { opacity: .2; transform: scale(0.8); }
             20% { opacity: 1; transform: scale(1.2); }
             100% { opacity: .2; transform: scale(0.8); }
+        }
+
+        @media (max-width: 480px) {
+            header { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; padding: 24px 10px 26px; }
+            .nav-btn { min-width: 70px; padding: 8px 8px; font-size: 0.74rem; }
+            .nav-btn .cat-icon { width: 24px; height: 24px; }
+            .nav-btn .cat-icon svg { width: 21px; height: 21px; }
+            .delivery-nav-btn { font-size: 0.78rem; padding: 7px 14px; }
+            .products-grid { gap: 10px; }
+            .product-card { padding: 10px 9px; border-radius: 15px; }
+            .product-img-wrapper { max-height: 150px; }
+            .product-card h4 { font-size: 0.9rem; }
+            .product-card .price { font-size: 0.86rem; }
+            .btn-cart-icon { width: 36px; height: 36px; border-radius: 10px; }
+            .btn-cart-icon svg { width: 18px; height: 18px; }
         }
     </style>
 </head>
@@ -488,7 +416,9 @@
     <!-- Product Details Modal -->
     <div id="productModal" onclick="closeProductModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
-            <img id="modalImg" src="" alt="">
+            <div class="modal-img-frame">
+                <img id="modalImg" src="" alt="">
+            </div>
             <h3 id="modalTitle"></h3>
             <div class="modal-price" id="modalPrice"></div>
             <div class="modal-benefits" id="modalBenefits"></div>
@@ -544,120 +474,180 @@
                 </div>
             </div>
 
+            <!-- Categories with Custom Icons Above Names -->
             <nav>
-                <div class="glow-wrapper active"><button class="nav-btn active" data-cat="هەمووی" onclick="filterCategory('هەمووی', this)">هەمووی</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="زەیت" onclick="filterCategory('زەیت', this)">زەیت</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="زەیتی زەڵاتە" onclick="filterCategory('زەیتی زەڵاتە', this)">زەیتی زەڵاتە</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="سرکە" onclick="filterCategory('سرکە', this)">سرکە</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="سابوون" onclick="filterCategory('سابوون', this)">سابوون</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="ئاوتکەکان" onclick="filterCategory('ئاوتکەکان', this)">ئاوتکەکان</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="جوانکاری" onclick="filterCategory('جوانکاری', this)">جوانکاری</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="کەرەی چەرەزات" onclick="filterCategory('کەرەی چەرەزات', this)">کەرەی چەرەزات</button></div>
-                <div class="glow-wrapper"><button class="nav-btn" data-cat="تەحین" onclick="filterCategory('تەحین', this)">تەحین</button></div>
-                
-                <div class="glow-wrapper"><button class="delivery-nav-btn" id="navDeliveryBtn" onclick="toggleDeliveryInfo()">🚚 <strong>کرێی گەیاندن:</strong> خۆڕایی بۆ هەموو شارەکان</button></div>
-                <div class="glow-wrapper"><button class="admin-toggle-btn" id="navAdminBtn" onclick="checkAdminPassword()">بەشی بەڕێوەبەر ⚙️</button></div>
+                <div class="glow-wrapper cat-glow active">
+                    <button class="nav-btn active" data-cat="هەمووی" onclick="filterCategory('هەمووی', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                            </svg>
+                        </span>
+                        <span class="cat-label">هەمووی</span>
+                    </button>
+                </div>
+
+                <div class="glow-wrapper cat-glow">
+                    <button class="nav-btn" data-cat="زەیت" onclick="filterCategory('زەیت', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.5C12 2.5 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.5 12 2.5z"></path>
+                                <path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2.5"></path>
+                            </svg>
+                        </span>
+                        <span class="cat-label">زەیت</span>
+                    </button>
+                </div>
+
+                <div class="glow-wrapper cat-glow">
+                    <button class="nav-btn" data-cat="سرکە" onclick="filterCategory('سرکە', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 2h4"></path>
+                                <path d="M10 2v3.5L7 9.5V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.5l-3-4V2"></path>
+                                <circle cx="12" cy="15" r="2.2"></circle>
+                                <path d="M12 12.8V11.5"></path>
+                            </svg>
+                        </span>
+                        <span class="cat-label">سرکە</span>
+                    </button>
+                </div>
+
+                <div class="glow-wrapper cat-glow">
+                    <button class="nav-btn" data-cat="سابوون" onclick="filterCategory('سابوون', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="10" width="18" height="10" rx="4"></rect>
+                                <path d="M7 14h10"></path>
+                                <circle cx="8" cy="5.5" r="1.6"></circle>
+                                <circle cx="13.5" cy="4.2" r="2"></circle>
+                                <circle cx="18" cy="6.5" r="1.2"></circle>
+                            </svg>
+                        </span>
+                        <span class="cat-label">سابوون</span>
+                    </button>
+                </div>
+
+                <div class="glow-wrapper cat-glow">
+                    <button class="nav-btn" data-cat="ئاوتکەکان" onclick="filterCategory('ئاوتکەکان', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 3h5v3H9z"></path>
+                                <path d="M14 4.5h3"></path>
+                                <path d="M11.5 6v2"></path>
+                                <path d="M7.5 11.5A3.5 3.5 0 0 1 11 8h1a3.5 3.5 0 0 1 3.5 3.5V20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8.5z"></path>
+                                <circle cx="19" cy="4.5" r="0.8" fill="currentColor"></circle>
+                                <circle cx="20.5" cy="2.8" r="0.7" fill="currentColor"></circle>
+                                <circle cx="20.5" cy="6.2" r="0.7" fill="currentColor"></circle>
+                            </svg>
+                        </span>
+                        <span class="cat-label">ئاوتکەکان</span>
+                    </button>
+                </div>
+
+                <div class="glow-wrapper cat-glow">
+                    <button class="nav-btn" data-cat="جوانکاری" onclick="filterCategory('جوانکاری', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="10" width="14" height="10" rx="3"></rect>
+                                <path d="M7 10V7.5A1.5 1.5 0 0 1 8.5 6h7A1.5 1.5 0 0 1 17 7.5V10"></path>
+                                <path d="M19 3l.7 1.5L21.2 5l-1.5.7L19 7.2l-.7-1.5L16.8 5l1.5-.7L19 3z"></path>
+                            </svg>
+                        </span>
+                        <span class="cat-label">جوانکاری</span>
+                    </button>
+                </div>
+
+                <div class="glow-wrapper cat-glow">
+                    <button class="nav-btn" data-cat="کەرەی چەرەزات" onclick="filterCategory('کەرەی چەرەزات', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="7" y="3" width="10" height="3.5" rx="1"></rect>
+                                <path d="M6 9a2.5 2.5 0 0 1 2.5-2.5h7A2.5 2.5 0 0 1 18 9v9.5A2.5 2.5 0 0 1 15.5 21h-7A2.5 2.5 0 0 1 6 18.5V9z"></path>
+                                <ellipse cx="12" cy="14" rx="2.6" ry="3.3"></ellipse>
+                            </svg>
+                        </span>
+                        <span class="cat-label">کەرەی چەرەزات</span>
+                    </button>
+                </div>
+
+                <div class="glow-wrapper cat-glow">
+                    <button class="nav-btn" data-cat="چارەسەری سروشتی" onclick="filterCategory('چارەسەری سروشتی', this)">
+                        <span class="cat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 12h16"></path>
+                                <path d="M5.5 12a6.5 6.5 0 0 0 13 0"></path>
+                                <path d="M9 18.5h6l1 2.5H8l1-2.5z"></path>
+                                <path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"></path>
+                                <path d="M11 12L7.5 6.5"></path>
+                            </svg>
+                        </span>
+                        <span class="cat-label">چارەسەری سروشتی</span>
+                    </button>
+                </div>
             </nav>
+
+            <!-- Delivery Pill Button -->
+            <div class="delivery-pill-wrap">
+                <button class="delivery-nav-btn" id="navDeliveryBtn" onclick="toggleDeliveryInfo()">
+                    <svg class="truck-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                    <span id="txtDeliveryBtnLabel">کرێی گەیاندن بۆ هەموو شارەکان</span>
+                    <span class="free-chip" id="txtDeliveryBtnChip">خۆڕایی</span>
+                    <span class="chevron">▾</span>
+                </button>
+            </div>
         </div>
     </header>
 
     <div class="container">
         <div id="deliveryInfoSection" class="delivery-info-section">
-            <h3 id="deliveryTitle">🚚 گەیاندن بۆ سەرجەم شارەکان بە خۆڕاییە</h3>
-            <p id="deliverySub" style="text-align: center; color: #aaa; font-size: 0.9rem; margin-bottom: 15px;">گەیاندنمان بۆ ناو شار و قەزاکان هەیە بە زووترین کات و بە بێ بەرانبەر:</p>
-            <div class="city-list">
-                <div class="city-item"><span>هەولێر:</span> <span>خۆڕایی (٠ دینار)</span></div>
-                <div class="city-item"><span>سلێمانی:</span> <span>خۆڕایی (٠ دینار)</span></div>
-                <div class="city-item"><span>دهۆک:</span> <span>خۆڕایی (٠ دینار)</span></div>
-                <div class="city-item"><span>کەرکووک:</span> <span>خۆڕایی (٠ دینار)</span></div>
-                <div class="city-item"><span>هەڵەبجە:</span> <span>خۆڕایی (٠ دینار)</span></div>
-                <div class="city-item"><span>ڕانیە / پشدەر:</span> <span>خۆڕایی (٠ دینار)</span></div>
-                <div class="city-item"><span>سۆران / چۆمان:</span> <span>خۆڕایی (٠ دینار)</span></div>
-                <div class="city-item"><span>شارەزوور / دەربەندیخان:</span> <span>خۆڕایی (٠ دینار)</span></div>
+            <div class="delivery-banner-top">
+                <div class="delivery-banner-left">
+                    <div class="delivery-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <div class="delivery-banner-text">
+                        <h3 id="deliveryTitle">گەیاندن بۆ سەرجەم شارەکان بە خۆڕاییە</h3>
+                        <p id="deliverySub">گەیاندنمان بۆ ناو شار و قەزاکان هەیە بە زووترین کات و بێ بەرانبەر</p>
+                    </div>
+                </div>
+                <span class="delivery-free-badge" id="txtDeliveryMainBadge">٠ دینار • خۆڕایی</span>
+            </div>
+            <div class="delivery-body">
+                <div class="city-list">
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>هەولێر</span><span class="city-price-tag">خۆڕایی</span></div>
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>سلێمانی</span><span class="city-price-tag">خۆڕایی</span></div>
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>دهۆک</span><span class="city-price-tag">خۆڕایی</span></div>
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>کەرکووک</span><span class="city-price-tag">خۆڕایی</span></div>
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>هەڵەبجە</span><span class="city-price-tag">خۆڕایی</span></div>
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>ڕانیە / پشدەر</span><span class="city-price-tag">خۆڕایی</span></div>
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>سۆران / چۆمان</span><span class="city-price-tag">خۆڕایی</span></div>
+                    <div class="city-item"><span class="city-name"><svg class="city-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>شارەزوور / دەربەندیخان</span><span class="city-price-tag">خۆڕایی</span></div>
+                </div>
             </div>
         </div>
 
-        <div id="adminSection" class="admin-section">
-            <div class="add-product-form">
-                <h3 id="adminFormTitle" style="color: #25D366; margin-bottom: 15px;">بەڕێوەبەری وێبسایت: زیادکردنی بەرهەمی نوێ</h3>
-                <form id="productForm">
-                    <div class="form-group">
-                        <label id="lblPName">ناوی بەرهەم:</label>
-                        <input type="text" id="pName" required placeholder="ناوی بەرهەم بنووسە...">
-                    </div>
-                    <div class="form-group">
-                        <label id="lblPCat">بەش:</label>
-                        <select id="pCategory">
-                            <option value="زەیت">زەیت</option>
-                            <option value="زەیتی زەڵاتە">زەیتی زەڵاتە</option>
-                            <option value="سرکە">سرکە</option>
-                            <option value="سابوون">سابوون</option>
-                            <option value="ئاوتکەکان">ئاوتکەکان</option>
-                            <option value="جوانکاری">جوانکاری</option>
-                            <option value="کەرەی چەرەزات">کەرەی چەرەزات</option>
-                            <option value="تەحین">تەحین</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label id="lblPPrice">نرخ:</label>
-                        <input type="text" id="pPrice" required placeholder="نرخی بەرهەم بنووسە...">
-                    </div>
-                    <div class="form-group">
-                        <label id="lblPBen">سوودەکان:</label>
-                        <textarea id="pBenefits" rows="3" required placeholder="سوودەکانی بەرهەمەکە بنووسە..."></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label id="lblPImg">هەڵبژاردنی وێنەی بەرهەم:</label>
-                        <input type="file" id="pImgFile" accept="image/*">
-                    </div>
-                    <button type="submit" id="btnSaveProd" class="btn-submit">سەیفکردنی بەرهەم</button>
-                </form>
-            </div>
-        </div>
-
-        <h2 id="sectionTitle" style="margin-bottom: 20px; color: #25D366;">هەموو بەرهەمەکان</h2>
+        <h2 id="sectionTitle" style="margin-bottom: 14px; color: #2c5e3b; font-size: 1.3rem;">هەموو بەرهەمەکان</h2>
         <div class="products-grid" id="productsGrid">
-            <p style="text-align: center; color: #888;">چاوەڕوان بە، بەرهەمەکان باردەبن...</p>
-        </div>
-
-        <div class="reviews-section">
-            <h3 id="txtReviewTitle">⭐ ڕای کڕیارە ئازیزەکانمان ⭐</h3>
-            
-            <form id="reviewForm" style="max-width: 500px; margin: 0 auto 30px; background: #242424; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); border: 1px solid #333;">
-                <h4 id="revFormHead" style="margin-bottom: 12px; color: #25D366; text-align: center;">ڕاو بۆچوونی خۆت تۆمار بکه</h4>
-                <div style="margin-bottom: 10px;">
-                    <input type="text" id="revName" placeholder="ناوی تۆ..." required style="width: 100%; padding: 8px; border: 1px solid #333; background: #1a1a1a; color: #fff; border-radius: 6px;">
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <select id="revStars" style="width: 100%; padding: 8px; border: 1px solid #333; background: #1a1a1a; color: #ffcc00; border-radius: 6px;">
-                        <option value="★★★★★">★★★★★ (پێنج ئەستێرە - زۆر نایاب)</option>
-                        <option value="★★★★☆">★★★★☆ (چوار ئەستێرە - زۆر باش)</option>
-                        <option value="★★★☆☆">★★★☆☆ (سێ ئەستێرە - باش)</option>
-                    </select>
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <textarea id="revComment" rows="3" placeholder="تێبینی یان ڕای خۆت بۆ بەرهەمەکان بنووسە..." required style="width: 100%; padding: 8px; border: 1px solid #333; background: #1a1a1a; color: #fff; border-radius: 6px;"></textarea>
-                </div>
-                <button type="submit" id="btnPubReview" style="background: #2c5e3b; color: white; border: none; padding: 10px; border-radius: 6px; width: 100%; cursor: pointer; font-weight: bold;">بڵاوکردنەوەی ڕا</button>
-            </form>
-
-            <div class="reviews-grid" id="reviewsContainer">
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"زەیتی زەیتوونەکەی نوێبوونەوە زۆر ئەسڵی و سروشتی بوو، دەستان خۆش بێت."</p>
-                    <h5>- ئەحمەد م.</h5>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"تەحین و ئاوتکەکانتان زۆر پاک و بەتام بوون. گەیاندنەکەیان زۆر خێرا بوو."</p>
-                    <h5>- سارا ک.</h5>
-                </div>
-            </div>
+            <p style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 20px;">چاوەڕوان بە، بەرهەمەکان باردەبن...</p>
         </div>
     </div>
 
     <div class="cart-bar">
-        <div><span id="txtCartBarLabel">عەرەبانەی کڕین:</span> <span id="cartCount">0</span> <span id="txtCartBarItems">بەرهەم</span></div>
+        <div><span id="txtCartBarLabel">عەرەبانەی کڕین:</span> <span id="cartCount" style="color: #2c5e3b;">0</span> <span id="txtCartBarItems">بەرهەم</span></div>
         <button id="btnOpenCart" onclick="openCartModal()">بینینی عەرەبە و ناردنی داواکاری 🛒</button>
     </div>
 
@@ -701,28 +691,17 @@
                 pageTitle: "نوێبوونەوە - NWEBUNAWA",
                 txtSplashLoading: "تکایە چاوەڕوان بە...",
                 searchInput: "گەڕان بۆ بەرهەمەکان یان سوودەکانیان...",
-                cats: { "هەمووی": "هەمووی", "زەیت": "زەیت", "زەیتی زەڵاتە": "زەیتی زەڵاتە", "سرکە": "سرکە", "سابوون": "سابوون", "ئاوتکەکان": "ئاوتکەکان", "جوانکاری": "جوانکاری", "کەرەی چەرەزات": "کەرەی چەرەزات", "تەحین": "تەحین" },
-                deliveryBtn: "🚚 <strong>کرێی گەیاندن:</strong> خۆڕایی بۆ هەموو شارەکان",
-                adminBtn: "بەشی بەڕێوەبەر ⚙️",
-                deliveryTitle: "🚚 گەیاندن بۆ سەرجەم شارەکان بە خۆڕاییە",
-                deliverySub: "گەیاندنمان بۆ ناو شار و قەزاکان هەیە بە زووترین کات و بە بێ بەرانبەر:",
-                adminFormTitle: "بەڕێوەبەری وێبسایت: زیادکردنی بەرهەمی نوێ",
-                lblPName: "ناوی بەرهەم:",
-                phPName: "ناوی بەرهەم بنووسە...",
-                lblPCat: "بەش:",
-                lblPPrice: "نرخ:",
-                phPPrice: "نرخی بەرهەم بنووسە...",
-                lblPBen: "سوودەکان:",
-                phPBen: "سوودەکانی بەرهەمەکە بنووسە...",
-                lblPImg: "هەڵبژاردنی وێنەی بەرهەم:",
-                btnSaveProd: "سەیفکردنی بەرهەم",
+                cats: {
+                    "هەمووی": "هەمووی", "زەیت": "زەیت", "سرکە": "سرکە", "سابوون": "سابوون",
+                    "ئاوتکەکان": "ئاوتکەکان", "جوانکاری": "جوانکاری", "کەرەی چەرەزات": "کەرەی چەرەزات", "چارەسەری سروشتی": "چارەسەری سروشتی"
+                },
+                deliveryBtnLabel: "کرێی گەیاندن بۆ هەموو شارەکان",
+                deliveryBtnChip: "خۆڕایی",
+                deliveryMainBadge: "٠ دینار • خۆڕایی",
+                deliveryTitle: "گەیاندن بۆ سەرجەم شارەکان بە خۆڕاییە",
+                deliverySub: "گەیاندنمان بۆ ناو شار و قەزاکان هەیە بە زووترین کات و بێ بەرانبەر",
                 secTitleAll: "هەموو بەرهەمەکان",
                 secTitleCat: "بەشی ",
-                revTitle: "⭐ ڕای کڕیارە ئازیزەکانمان ⭐",
-                revFormHead: "ڕاو بۆچوونی خۆت تۆمار بکه",
-                phRevName: "ناوی تۆ...",
-                phRevComment: "تێبینی یان ڕای خۆت بۆ بەرهەمەکان بنووسە...",
-                btnPubReview: "بڵاوکردنەوەی ڕا",
                 cartBarLabel: "عەرەبانەی کڕین:",
                 cartBarItems: "بەرهەم",
                 btnOpenCart: "بینینی عەرەبە و ناردنی داواکاری 🛒",
@@ -734,8 +713,7 @@
                 phCustAddress: "شار، کۆڵان، خانوو...",
                 btnConfirmOrder: "ناردنی داواکاری بۆ واتسئاپ 💬",
                 btnCloseCart: "داخستن",
-                btnAddCart: "زیادبکە",
-                btnDelProd: "سڕینەوەی بەرهەم",
+                btnAddCart: "زیادبکە بۆ سەبەتە",
                 modalClose: "داخستن",
                 chatHeader: "یارمەتیدەری نوێبوونەوە 🌿",
                 chatWelcome: "سڵاو! بەخێربێیت بۆ نوێبوونەوە. دەتوانیت پرسیار لەسەر بەرهەمەکان بکەیت!",
@@ -743,39 +721,23 @@
                 sendChat: "ناردن",
                 msgAdded: " زیادکرا بۆ عەرەبانەی کڕین!",
                 cartEmpty: "عەرەبانەکەت بەتاڵە!",
-                fillAllFields: "تکایە خانەکانی (ناوی تەواو، ژمارەی مۆبایل و ناونیشانی تەواو) پڕبکەرەوە!",
-                adminPromptPass: "تکایە ڕەمزی بەشی بەڕێوەبەر بنووسە:",
-                wrongPass: "ڕەمزەکە هەڵەیە!",
-                adminSuccess: "بە سەرکەوتوویی چووە ناو بەشی بەڕێوەبەرەوە!",
-                prodAddedSuccess: "بەرهەمەکە بە سەرکەوتوویی زیادکرا!",
-                confirmDel: "دڵنیای لە سڕینەوەی ئەم بەرهەمە؟"
+                fillAllFields: "تکایە خانەکانی (ناوی تەواو، ژمارەی مۆبایل و ناونیشانی تەواو) پڕبکەرەوە!"
             },
             ku: {
                 pageTitle: "نویبوونەوە - NWEBUNAWA",
                 txtSplashLoading: "هیڤیدارین چاڤەڕێ بکە...",
                 searchInput: "لێگەڕیان بۆ بەرهەمان یان مفایێن وان...",
-                cats: { "هەمووی": "هەمی", "زەیت": "زەیت", "زەیتی زەڵاتە": "زەیتی زەڵاتێ", "سرکە": "سرکە", "سابوون": "سابوون", "ئاوتکەکان": "ئاوتک", "جوانکاری": "جوانکاری", "کەرەی چەرەزات": "کەرەیا چەرەزاتا", "تەحین": "تەحین" },
-                deliveryBtn: "🚚 <strong>کرێیا گەهاندنێ:</strong> خۆڕایی بۆ هەمی باژێران",
-                adminBtn: "بەشێ رێڤەبەری ⚙️",
-                deliveryTitle: "🚚 گەهاندن بۆ هەمی باژێران ب خۆڕاییە",
-                deliverySub: "گەهاندنا مە بۆ ناڤ باژێر و قەزایان هەیە ب زووترین دەم و ب بێ بەرانبەر:",
-                adminFormTitle: "رێڤەبەرێ وێبسایتی: زێدەکرنا بەرهەمەکێ نوی",
-                lblPName: "ناڤێ بەرهەمی:",
-                phPName: "ناڤێ بەرهەمی بنڤیسە...",
-                lblPCat: "بەش:",
-                lblPPrice: "نرخ:",
-                phPPrice: "نرخێ بەرهەمی بنڤیسە...",
-                lblPBen: "مفا:",
-                phPBen: "مفایێن بەرهەمی بنڤیسە...",
-                lblPImg: "هەڵبژاردنا وێنەیێ بەرهەمی:",
-                btnSaveProd: "تۆمارکرنا بەرهەمی",
+                cats: {
+                    "هەمووی": "هەمی", "زەیت": "زەیت", "سرکە": "سرکە", "سابوون": "سابوون",
+                    "ئاوتکەکان": "ئاوتک", "جوانکاری": "جوانکاری", "کەرەی چەرەزات": "کەرەیا چەرەزاتا", "چارەسەری سروشتی": "چارەسەرییا سروشتی"
+                },
+                deliveryBtnLabel: "کرێیا گەهاندنێ بۆ هەمی باژێران",
+                deliveryBtnChip: "خۆڕایی",
+                deliveryMainBadge: "٠ دینار • خۆڕایی",
+                deliveryTitle: "گەهاندن بۆ هەمی باژێران ب خۆڕاییە",
+                deliverySub: "گەهاندنا مە بۆ ناڤ باژێر و قەزایان هەیە ب زووترین دەم و بێ بەرانبەر",
                 secTitleAll: "هەمی بەرهەم",
                 secTitleCat: "بەشێ ",
-                revTitle: "⭐ راو بۆچوونێن مێڤان و بکڕێن مە ⭐",
-                revFormHead: "را و بۆچوونا خۆ تۆمار بکە",
-                phRevName: "ناڤێ تە...",
-                phRevComment: "تێبینی یان رایا خۆ بۆ بەرهەمان بنڤیسە...",
-                btnPubReview: "بەلاڤکرنا راڤەیی",
                 cartBarLabel: "تۆربا کڕینێ:",
                 cartBarItems: "بەرهەم",
                 btnOpenCart: "دیتنا تۆربێ و هنارتنا داخوازیێ 🛒",
@@ -787,8 +749,7 @@
                 phCustAddress: "باژێر، کۆلان، خانوو...",
                 btnConfirmOrder: "هنارتنا داخوازیێ بۆ واتسئاپ 💬",
                 btnCloseCart: "گرتن",
-                btnAddCart: "زێدەبکە",
-                btnDelProd: "ژێبرنا بەرهەمی",
+                btnAddCart: "زێدەبکە بۆ تۆربێ",
                 modalClose: "گرتن",
                 chatHeader: "رێڤەبەرێ هاریکار نوێبوونەوە 🌿",
                 chatWelcome: "سلاڤ! بخێر هاتنی بۆ نویبوونەوە. تو دشێی پرسیاران ل سەر بەرهەمان بکەی!",
@@ -796,39 +757,23 @@
                 sendChat: "هنارتن",
                 msgAdded: " هاتە زێدەکرن بۆ تۆربا کڕینێ!",
                 cartEmpty: "تۆربا تە ڤالا یە!",
-                fillAllFields: "هیڤیدارین خانێن (ناڤێ تەمام، ژمارا مۆبایلی و ناڤونیشانی) تژی بکەی!",
-                adminPromptPass: "هیڤیدارین رمزا بەشێ رێڤەبەری بنڤیسە:",
-                wrongPass: "رمز هەڵە یە!",
-                adminSuccess: "ب سەرکەفتن چوویە ناڤ بەشێ رێڤەبەری!",
-                prodAddedSuccess: "بەرهەم ب سەرکەفتن هاتە زێدەکرن!",
-                confirmDel: "تۆ د پشترستی ژ ژێبرنا ڤی بەرهەمی?"
+                fillAllFields: "هیڤیدارین خانێن (ناڤێ تەمام، ژمارا مۆبایلی و ناڤونیشانی) تژی بکەی!"
             },
             en: {
                 pageTitle: "Nwebunawa - Natural Products",
                 txtSplashLoading: "Please wait...",
                 searchInput: "Search products or benefits...",
-                cats: { "هەمووی": "All", "زەیت": "Oils", "زەیتی زەڵاتە": "Salad Oil", "سرکە": "Vinegar", "سابوون": "Soap", "ئاوتکەکان": "Extracts", "جوانکاری": "Cosmetics", "کەرەی چەرەزات": "Nut Butters", "تەحین": "Tahini" },
-                deliveryBtn: "🚚 <strong>Delivery:</strong> Free for All Cities",
-                adminBtn: "Admin Panel ⚙️",
-                deliveryTitle: "🚚 Free Delivery Across All Cities",
-                deliverySub: "Free and fast delivery available to cities and districts:",
-                adminFormTitle: "Website Admin: Add New Product",
-                lblPName: "Product Name:",
-                phPName: "Enter product name...",
-                lblPCat: "Category:",
-                lblPPrice: "Price:",
-                phPPrice: "Enter price...",
-                lblPBen: "Benefits:",
-                phPBen: "Enter product benefits...",
-                lblPImg: "Product Image:",
-                btnSaveProd: "Save Product",
+                cats: {
+                    "هەمووی": "All", "زەیت": "Oils", "سرکە": "Vinegar", "سابوون": "Soap",
+                    "ئاوتکەکان": "Extracts", "جوانکاری": "Cosmetics", "کەرەی چەرەزات": "Nut Butters", "چارەسەری سروشتی": "Natural Remedies"
+                },
+                deliveryBtnLabel: "Delivery to All Cities",
+                deliveryBtnChip: "FREE",
+                deliveryMainBadge: "0 IQD • FREE",
+                deliveryTitle: "Free Delivery Across All Cities",
+                deliverySub: "Fast and free delivery available to all cities and districts",
                 secTitleAll: "All Products",
                 secTitleCat: "Category: ",
-                revTitle: "⭐ Customer Reviews ⭐",
-                revFormHead: "Submit Your Review",
-                phRevName: "Your Name...",
-                phRevComment: "Write your review or comment...",
-                btnPubReview: "Publish Review",
                 cartBarLabel: "Cart:",
                 cartBarItems: "items",
                 btnOpenCart: "View Cart & Checkout 🛒",
@@ -840,8 +785,7 @@
                 phCustAddress: "City, Street, House...",
                 btnConfirmOrder: "Send Order to WhatsApp 💬",
                 btnCloseCart: "Close",
-                btnAddCart: "Add",
-                btnDelProd: "Delete Product",
+                btnAddCart: "Add to Basket",
                 modalClose: "Close",
                 chatHeader: "Nwebunawa Assistant 🌿",
                 chatWelcome: "Hello! Welcome to Nwebunawa. Feel free to ask about our products!",
@@ -849,39 +793,23 @@
                 sendChat: "Send",
                 msgAdded: " added to cart!",
                 cartEmpty: "Your cart is empty!",
-                fillAllFields: "Please fill in Name, Phone, and Address fields!",
-                adminPromptPass: "Please enter admin password:",
-                wrongPass: "Incorrect password!",
-                adminSuccess: "Successfully logged into admin panel!",
-                prodAddedSuccess: "Product added successfully!",
-                confirmDel: "Are you sure you want to delete this product?"
+                fillAllFields: "Please fill in Name, Phone, and Address fields!"
             },
             ar: {
                 pageTitle: "نوێبوونەوە - المنتجات الطبيعية",
                 txtSplashLoading: "يرجى الانتظار...",
                 searchInput: "البحث عن المنتجات أو فوائدها...",
-                cats: { "هەمووی": "الكل", "زەیت": "زیوت", "زەیتی زەڵاتە": "زيت السلطة", "سرکە": "خل", "سابوون": "صابون", "ئاوتکەکان": "مستخلصات", "جوانکاری": "تجميل", "کەرەی چەرەزات": "زبدة المكسرات", "تەحین": "طحينة" },
-                deliveryBtn: "🚚 <strong>التوصيل:</strong> مجاني لجميع المدن",
-                adminBtn: "لوحة التحكم ⚙️",
-                deliveryTitle: "🚚 التوصيل مجاني لجميع المدن",
-                deliverySub: "التوصيل سريع ومجاني إلى كافة المدن والأقضية:",
-                adminFormTitle: "إدارة الموقع: إضافة منتج جديد",
-                lblPName: "اسم المنتج:",
-                phPName: "اكتب اسم المنتج...",
-                lblPCat: "التصنيف:",
-                lblPPrice: "السعر:",
-                phPPrice: "اكتب سعر المنتج...",
-                lblPBen: "الفوائد:",
-                phPBen: "اكتب فوائد المنتج...",
-                lblPImg: "صورة المنتج:",
-                btnSaveProd: "حفظ المنتج",
+                cats: {
+                    "هەمووی": "الكل", "زەیت": "زیوت", "سرکە": "خل", "سابوون": "صابون",
+                    "ئاوتکەکان": "مستخلصات", "جوانکاری": "تجميل", "کەرەی چەرەزات": "زبدة المكسرات", "چارەسەری سروشتی": "العلاج الطبيعي"
+                },
+                deliveryBtnLabel: "التوصيل لجميع المدن",
+                deliveryBtnChip: "مجاني",
+                deliveryMainBadge: "٠ دينار • مجاني",
+                deliveryTitle: "التوصيل مجاني لجميع المدن",
+                deliverySub: "توصيل سريع ومجاني إلى كافة المدن والأقضية",
                 secTitleAll: "جميع المنتجات",
                 secTitleCat: "تصنيف: ",
-                revTitle: "⭐ آراء العملاء الأعزاء ⭐",
-                revFormHead: "سجل رأيك وتقييمك",
-                phRevName: "اسمك...",
-                phRevComment: "اكتب ملاحظتك أو رأيك في المنتجات...",
-                btnPubReview: "نشر التقييم",
                 cartBarLabel: "سلة التسوق:",
                 cartBarItems: "منتجات",
                 btnOpenCart: "عرض السلة وإرسال الطلب 🛒",
@@ -893,8 +821,7 @@
                 phCustAddress: "المدينة، الشارع، الدار...",
                 btnConfirmOrder: "إرسال الطلب إلى واتساب 💬",
                 btnCloseCart: "إغلاق",
-                btnAddCart: "إضافة",
-                btnDelProd: "حذف المنتج",
+                btnAddCart: "إضافة إلى السلة",
                 modalClose: "إغلاق",
                 chatHeader: "مساعد نوێبوونەوە 🌿",
                 chatWelcome: "أهلاً بك في نوێبوونەوە. يمكنك الاستفسار عن أي منتج!",
@@ -902,16 +829,17 @@
                 sendChat: "إرسال",
                 msgAdded: " تم إضافته إلى السلة!",
                 cartEmpty: "سلة التسوق فارغة!",
-                fillAllFields: "يرجى ملء حقول (الاسم الكامل، رقم الهاتف، العنوان الكامل)!",
-                adminPromptPass: "يرجى إدخال كلمة مرور المشرف:",
-                wrongPass: "كلمة المرور غير صحيحة!",
-                adminSuccess: "تم تسجيل الدخول لوحة التحكم بنجاح!",
-                prodAddedSuccess: "تم إضافة المنتج بنجاح!",
-                confirmDel: "هل أنت متأكد من حذف هذا المنتج؟"
+                fillAllFields: "يرجى ملء حقول (الاسم الكامل، رقم الهاتف، العنوان الكامل)!"
             }
         };
 
         let currentLang = 'ckb';
+        const myPhoneNumber = "9647766944245";
+        let products = [];
+        let cart = [];
+        let currentCategory = 'هەمووی';
+        let fadeObserver = null;
+        const productsGrid = document.getElementById('productsGrid');
 
         function setLanguage(lang, btnElement) {
             currentLang = lang;
@@ -926,35 +854,20 @@
                 htmlRoot.setAttribute('dir', 'rtl');
                 htmlRoot.setAttribute('lang', lang);
             }
-
             applyTranslations();
         }
 
         function applyTranslations() {
             const t = translations[currentLang];
-            
             document.getElementById('pageTitle').innerText = t.pageTitle;
             document.getElementById('txtSplashLoading').innerText = t.txtSplashLoading;
             document.getElementById('searchInput').placeholder = t.searchInput;
-            document.getElementById('navDeliveryBtn').innerHTML = t.deliveryBtn;
-            document.getElementById('navAdminBtn').innerText = t.adminBtn;
+            document.getElementById('txtDeliveryBtnLabel').innerText = t.deliveryBtnLabel;
+            document.getElementById('txtDeliveryBtnChip').innerText = t.deliveryBtnChip;
+            document.getElementById('txtDeliveryMainBadge').innerText = t.deliveryMainBadge;
             document.getElementById('deliveryTitle').innerText = t.deliveryTitle;
             document.getElementById('deliverySub').innerText = t.deliverySub;
-            document.getElementById('adminFormTitle').innerText = t.adminFormTitle;
-            document.getElementById('lblPName').innerText = t.lblPName;
-            document.getElementById('pName').placeholder = t.phPName;
-            document.getElementById('lblPCat').innerText = t.lblPCat;
-            document.getElementById('lblPPrice').innerText = t.lblPPrice;
-            document.getElementById('pPrice').placeholder = t.phPPrice;
-            document.getElementById('lblPBen').innerText = t.lblPBen;
-            document.getElementById('pBenefits').placeholder = t.phPBen;
-            document.getElementById('lblPImg').innerText = t.lblPImg;
-            document.getElementById('btnSaveProd').innerText = t.btnSaveProd;
-            document.getElementById('txtReviewTitle').innerText = t.revTitle;
-            document.getElementById('revFormHead').innerText = t.revFormHead;
-            document.getElementById('revName').placeholder = t.phRevName;
-            document.getElementById('revComment').placeholder = t.phRevComment;
-            document.getElementById('btnPubReview').innerText = t.btnPubReview;
+            document.querySelectorAll('.city-price-tag').forEach(tag => tag.innerText = t.deliveryBtnChip);
             document.getElementById('txtCartBarLabel').innerText = t.cartBarLabel;
             document.getElementById('txtCartBarItems').innerText = t.cartBarItems;
             document.getElementById('btnOpenCart').innerText = t.btnOpenCart;
@@ -972,17 +885,11 @@
             document.getElementById('chatInput').placeholder = t.phChat;
             document.getElementById('sendChatButton').innerText = t.sendChat;
 
-            const catSelect = document.getElementById('pCategory');
-            Array.from(catSelect.options).forEach(opt => {
-                if(t.cats[opt.value]) {
-                    opt.text = t.cats[opt.value];
-                }
-            });
-
             document.querySelectorAll('nav .nav-btn').forEach(btn => {
                 const catKey = btn.getAttribute('data-cat');
-                if(catKey && t.cats[catKey]) {
-                    btn.innerText = t.cats[catKey];
+                const labelEl = btn.querySelector('.cat-label');
+                if(catKey && labelEl && t.cats[catKey]) {
+                    labelEl.innerText = t.cats[catKey];
                 }
             });
 
@@ -1006,171 +913,63 @@
                 const splash = document.getElementById('splash-screen');
                 splash.style.opacity = '0';
                 splash.style.visibility = 'hidden';
-            }, 4000);
-            
+            }, 3500);
             fetchProducts();
         });
 
-        const myPhoneNumber = "9647766944245";
-        const adminPassword = "1234";
-
-        let products = [];
-        let cart = [];
-        let currentCategory = 'هەمووی';
-        let isAdminOpen = false;
+        function initScrollFadeObserver() {
+            if (fadeObserver) fadeObserver.disconnect();
+            const cards = document.querySelectorAll('.product-card');
+            if (!('IntersectionObserver' in window)) {
+                cards.forEach(c => c.classList.add('fade-in-visible'));
+                return;
+            }
+            fadeObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -25px 0px' });
+            cards.forEach(card => fadeObserver.observe(card));
+        }
 
         function toggleDeliveryInfo() {
             const section = document.getElementById('deliveryInfoSection');
+            const btn = document.getElementById('navDeliveryBtn');
             section.classList.toggle('active');
+            btn.classList.toggle('open', section.classList.contains('active'));
             if (section.classList.contains('active')) {
-                section.scrollIntoView({ behavior: 'smooth' });
+                section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
-
-        function checkAdminPassword() {
-            const t = translations[currentLang];
-            const pwd = prompt(t.adminPromptPass);
-            if (pwd === null) return;
-            
-            if (pwd === adminPassword) {
-                toggleAdminPanel();
-            } else {
-                alert(t.wrongPass);
-            }
-        }
-
-        function toggleAdminPanel() {
-            const t = translations[currentLang];
-            const adminSection = document.getElementById('adminSection');
-            isAdminOpen = !isAdminOpen;
-            if (isAdminOpen) {
-                adminSection.classList.add('active');
-                alert(t.adminSuccess);
-            } else {
-                adminSection.classList.remove('active');
-            }
-            renderProducts();
-        }
-
-        const productForm = document.getElementById('productForm');
-        const productsGrid = document.getElementById('productsGrid');
-
-        function compressImage(file, maxWidth = 600, quality = 0.75) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = (event) => {
-                    const img = new Image();
-                    img.src = event.target.result;
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-
-                        if (width > maxWidth) {
-                            height = Math.round((height * maxWidth) / width);
-                            width = maxWidth;
-                        }
-
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/webp', quality));
-                    };
-                    img.onerror = reject;
-                };
-                reader.onerror = reject;
-            });
-        }
-
-        productForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const saveBtn = document.getElementById('btnSaveProd');
-            saveBtn.disabled = true;
-
-            try {
-                const fileInput = document.getElementById('pImgFile');
-                const file = fileInput.files[0];
-
-                if (file) {
-                    const compressedImg = await compressImage(file);
-                    await saveProductToFirebase(compressedImg);
-                } else {
-                    await saveProductToFirebase('msh.logo.jpg');
-                }
-            } catch (err) {
-                alert("هەڵە لە بارکردنی وێنە: " + err.message);
-            } finally {
-                saveBtn.disabled = false;
-            }
-        });
 
         function fetchProducts() {
             db.ref('products').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
-                    products = Object.keys(data).map(key => ({
-                        id: key,
-                        ...data[key]
-                    })).reverse();
+                    products = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
                 } else {
                     products = [];
                 }
                 renderProducts();
             }, (error) => {
-                console.error('Firebase Error:', error);
-                productsGrid.innerHTML = `<p style="text-align: center; color: #e74c3c; padding: 20px;">هەڵە لە پەیوەستبوون بە Firebase: ${error.message}</p>`;
+                productsGrid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #e11d48; padding: 20px;">هەڵە لە پەیوەستبوون بە Firebase: ${error.message}</p>`;
             });
-        }
-
-        async function saveProductToFirebase(imgSrc) {
-            const t = translations[currentLang];
-            const newProduct = {
-                name: document.getElementById('pName').value.trim(),
-                category: document.getElementById('pCategory').value,
-                price: document.getElementById('pPrice').value.trim(),
-                benefits: document.getElementById('pBenefits').value.trim(),
-                img: imgSrc,
-                createdAt: Date.now()
-            };
-
-            try {
-                await db.ref('products').push(newProduct);
-                productForm.reset();
-                alert(t.prodAddedSuccess);
-            } catch (error) {
-                alert("هەڵە لە خەزنکردن: " + error.message);
-            }
-        }
-
-        async function deleteProduct(id) {
-            const t = translations[currentLang];
-            if (confirm(t.confirmDel)) {
-                try {
-                    await db.ref('products/' + id).remove();
-                } catch (error) {
-                    alert("هەڵە لە سڕینەوە: " + error.message);
-                }
-            }
         }
 
         function filterCategory(category, btn) {
             currentCategory = category;
-            
-            document.querySelectorAll('.glow-wrapper').forEach(w => w.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            
+            document.querySelectorAll('nav .glow-wrapper').forEach(w => w.classList.remove('active'));
+            document.querySelectorAll('nav .nav-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             btn.closest('.glow-wrapper').classList.add('active');
-
             updateSectionTitleText();
             renderProducts();
         }
 
-        function filterProducts() {
-            renderProducts();
-        }
+        function filterProducts() { renderProducts(); }
 
         function renderProducts() {
             productsGrid.innerHTML = '';
@@ -1178,7 +977,6 @@
             const t = translations[currentLang];
             
             let filtered = currentCategory === 'هەمووی' ? products : products.filter(p => p.category === currentCategory);
-            
             if (searchQuery) {
                 filtered = filtered.filter(p => 
                     (p.name || '').toLowerCase().includes(searchQuery) || 
@@ -1187,14 +985,25 @@
             }
 
             if (filtered.length === 0) {
-                productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #888;">No products found / هیچ بەرهەمێک نەدۆزرایەوە.</p>';
+                productsGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 24px;">No products found / هیچ بەرهەمێک نەدۆزرایەوە.</p>';
                 return;
             }
 
-            filtered.forEach(p => {
+            const basketSvg = `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 11l3-6"></path>
+                    <path d="M19 11l-3-6"></path>
+                    <path d="M2 11h20l-2 9a2 2 0 0 1-2 1.6H6a2 2 0 0 1-2-1.6L2 11z"></path>
+                    <path d="M9 15v3"></path>
+                    <path d="M12 15v3"></path>
+                    <path d="M15 15v3"></path>
+                </svg>
+            `;
+
+            filtered.forEach((p, index) => {
                 const card = document.createElement('div');
-                card.className = 'product-card' + (isAdminOpen ? ' admin-mode' : '');
-                
+                card.className = 'product-card';
+                card.style.transitionDelay = `${(index % 2) * 0.08}s`;
                 let validImg = (p.img && p.img.trim() !== "") ? p.img : 'msh.logo.jpg';
 
                 card.onclick = function() {
@@ -1204,18 +1013,19 @@
                 card.innerHTML = `
                     <div class="product-clickable">
                         <div class="product-img-wrapper">
-                            <img src="${validImg}" alt="${p.name}" onerror="this.src='msh.logo.jpg'">
+                            <img src="${validImg}" alt="${p.name}" loading="lazy" onerror="this.src='msh.logo.jpg'">
                         </div>
-                        <div class="product-info">
-                            <h4>${p.name}</h4>
-                            <div class="price">${p.price}</div>
-                            <button class="btn-delete" onclick="event.stopPropagation(); deleteProduct('${p.id}')">${t.btnDelProd}</button>
-                        </div>
+                        <h4>${p.name}</h4>
                     </div>
-                    <button class="btn-cart" onclick="event.stopPropagation(); addToCartById('${p.id}')">${t.btnAddCart}</button>
+                    <div class="product-footer">
+                        <div class="price">${p.price}</div>
+                        <button class="btn-cart-icon" title="${t.btnAddCart}" aria-label="${t.btnAddCart}" onclick="event.stopPropagation(); addToCartById('${p.id}')">${basketSvg}</button>
+                    </div>
                 `;
                 productsGrid.appendChild(card);
             });
+
+            initScrollFadeObserver();
         }
 
         function openProductModal(name, price, benefits, img) {
@@ -1226,36 +1036,25 @@
             document.getElementById('productModal').style.display = 'flex';
         }
 
-        function closeProductModal() {
-            document.getElementById('productModal').style.display = 'none';
-        }
+        function closeProductModal() { document.getElementById('productModal').style.display = 'none'; }
 
         function addToCartById(id) {
             const product = products.find(p => p.id === id);
-            if (product) {
-                addToCart(product.name, product.price);
-            }
+            if (product) addToCart(product.name, product.price);
         }
 
         function addToCart(name, price) {
             const t = translations[currentLang];
             let existing = cart.find(item => item.name === name);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ name, price, qty: 1 });
-            }
+            if (existing) { existing.qty += 1; } else { cart.push({ name, price, qty: 1 }); }
             updateCartCount();
             alert(name + t.msgAdded);
         }
 
-        function changeQty(name, amount) {
-            let item = cart.find(i => i.name === name);
-            if (item) {
-                item.qty += amount;
-                if (item.qty <= 0) {
-                    cart = cart.filter(i => i.name !== name);
-                }
+        function changeQty(index, amount) {
+            if (cart[index]) {
+                cart[index].qty += amount;
+                if (cart[index].qty <= 0) cart.splice(index, 1);
             }
             updateCartCount();
             renderCartItems();
@@ -1268,39 +1067,32 @@
 
         function openCartModal() {
             const t = translations[currentLang];
-            if (cart.length === 0) {
-                alert(t.cartEmpty);
-                return;
-            }
+            if (cart.length === 0) { alert(t.cartEmpty); return; }
             renderCartItems();
             document.getElementById('cartModal').style.display = 'flex';
         }
 
-        function closeCartModal() {
-            document.getElementById('cartModal').style.display = 'none';
-        }
+        function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
 
         function renderCartItems() {
             const listContainer = document.getElementById('cartItemsList');
             listContainer.innerHTML = '';
-
             if (cart.length === 0) {
-                listContainer.innerHTML = '<p style="text-align: center; color: #888; padding: 10px;">Cart is empty</p>';
+                listContainer.innerHTML = '<p style="text-align: center; color: #64748b; padding: 10px;">Cart is empty</p>';
                 return;
             }
-
-            cart.forEach(item => {
+            cart.forEach((item, index) => {
                 const row = document.createElement('div');
                 row.className = 'cart-item-row';
                 row.innerHTML = `
                     <div>
                         <strong>${item.name}</strong><br>
-                        <span style="color: #27ae60; font-size: 0.85rem;">${item.price}</span>
+                        <span style="color: #15803d; font-size: 0.85rem;">${item.price}</span>
                     </div>
                     <div class="qty-controls">
-                        <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', -1)">-</button>
+                        <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
                         <span style="font-weight: bold; min-width: 20px; text-align: center;">${item.qty}</span>
-                        <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', 1)">+</button>
+                        <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
                     </div>
                 `;
                 listContainer.appendChild(row);
@@ -1309,19 +1101,13 @@
 
         function sendOrderToWhatsApp() {
             const t = translations[currentLang];
-            if (cart.length === 0) {
-                alert(t.cartEmpty);
-                return;
-            }
+            if (cart.length === 0) { alert(t.cartEmpty); return; }
 
             const name = document.getElementById('custName').value.trim();
             const phone = document.getElementById('custPhone').value.trim();
             const address = document.getElementById('custAddress').value.trim();
 
-            if (!name || !phone || !address) {
-                alert(t.fillAllFields);
-                return;
-            }
+            if (!name || !phone || !address) { alert(t.fillAllFields); return; }
 
             let text = `📦 New Order / داواکاری نوێ:\n\n`;
             text += `👤 Name / ناو: ${name}\n`;
@@ -1337,28 +1123,6 @@
             window.open(url, '_blank');
         }
 
-        const reviewForm = document.getElementById('reviewForm');
-        const reviewsContainer = document.getElementById('reviewsContainer');
-
-        reviewForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('revName').value;
-            const stars = document.getElementById('revStars').value;
-            const comment = document.getElementById('revComment').value;
-
-            const card = document.createElement('div');
-            card.className = 'review-card';
-            card.innerHTML = `
-                <div class="stars">${stars}</div>
-                <p>"${comment}"</p>
-                <h5>- ${name}</h5>
-            `;
-
-            reviewsContainer.prepend(card);
-            reviewForm.reset();
-            alert("Thanks for your review! / سوپاس بۆ ڕاو بۆچوونی خۆت!");
-        });
-
         function toggleChat() {
             const box = document.getElementById('chatBox');
             box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
@@ -1367,7 +1131,6 @@
         function sendMessage() {
             const input = document.getElementById('chatInput');
             const text = input.value.trim();
-
             if (!text) return;
 
             addMessage(text, 'user');
@@ -1377,19 +1140,17 @@
             const typingDiv = document.createElement('div');
             typingDiv.className = 'msg bot typing-indicator-msg';
             typingDiv.innerHTML = `<span style="display: inline-flex; gap: 4px; align-items: center; padding: 4px 8px;">
-                <span style="width: 7px; height: 7px; background: #aaa; border-radius: 50%; animation: blink 1.4s infinite both; animation-delay: 0s;"></span>
-                <span style="width: 7px; height: 7px; background: #aaa; border-radius: 50%; animation: blink 1.4s infinite both; animation-delay: 0.2s;"></span>
-                <span style="width: 7px; height: 7px; background: #aaa; border-radius: 50%; animation: blink 1.4s infinite both; animation-delay: 0.4s;"></span>
+                <span style="width: 7px; height: 7px; background: #2c5e3b; border-radius: 50%; animation: blink 1.4s infinite both; animation-delay: 0s;"></span>
+                <span style="width: 7px; height: 7px; background: #2c5e3b; border-radius: 50%; animation: blink 1.4s infinite both; animation-delay: 0.2s;"></span>
+                <span style="width: 7px; height: 7px; background: #2c5e3b; border-radius: 50%; animation: blink 1.4s infinite both; animation-delay: 0.4s;"></span>
             </span>`;
             container.appendChild(typingDiv);
             container.scrollTop = container.scrollHeight;
 
             setTimeout(() => {
                 container.removeChild(typingDiv);
-
                 let reply = "";
                 const q = text.toLowerCase();
-                
                 let matchedProducts = products.filter(p => 
                     q.includes((p.name || '').toLowerCase()) || 
                     (p.name || '').toLowerCase().includes(q) ||
@@ -1409,9 +1170,8 @@
                 else {
                     reply = "You can ask about our products or contact us via WhatsApp! / دەتوانیت پرسیار لەسەر بەرهەمەکان بکەیت.";
                 }
-
                 addMessage(reply, 'bot');
-            }, 2000);
+            }, 1500);
         }
 
         function addMessage(msg, sender) {
