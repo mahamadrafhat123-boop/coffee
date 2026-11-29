@@ -4,419 +4,163 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>داشبۆردی بەڕێوەبەر - نوێبوونەوە</title>
+    <link rel="icon" type="image/jpeg" href="msh.logo.jpg">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body { background-color: #f4f7f5; color: #1f2933; line-height: 1.6; min-height: 100vh; }
 
         /* Auth Loading Screen */
         #authLoading {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 14px;
-            background: linear-gradient(145deg, #0d120f, #183623);
-            color: #e5e7eb;
-            font-weight: 600;
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; gap: 14px; background: linear-gradient(145deg, #0d120f, #183623);
+            color: #e5e7eb; font-weight: 600;
         }
-        .spinner {
-            width: 38px;
-            height: 38px;
-            border: 3px solid rgba(255, 255, 255, 0.2);
-            border-top-color: #25D366;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
+        .spinner { width: 38px; height: 38px; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: #25D366; border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* Login Screen */
-        #loginScreen {
-            min-height: 100vh;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            background: linear-gradient(145deg, #0d120f, #183623);
-        }
-        .login-card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 410px;
-            padding: 32px 26px;
-            border-radius: 22px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-            border: 1px solid #d9e6dd;
-        }
-        .login-card img {
-            width: 88px;
-            height: 88px;
-            border-radius: 16px;
-            object-fit: cover;
-            border: 2px solid #2c5e3b;
-            margin-bottom: 14px;
-            box-shadow: 0 6px 18px rgba(44, 94, 59, 0.2);
-        }
+        #loginScreen { min-height: 100vh; display: none; justify-content: center; align-items: center; padding: 20px; background: linear-gradient(145deg, #0d120f, #183623); }
+        .login-card { background: #ffffff; width: 100%; max-width: 410px; padding: 32px 26px; border-radius: 22px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); border: 1px solid #d9e6dd; }
+        .login-card img { width: 88px; height: 88px; border-radius: 16px; object-fit: cover; border: 2px solid #2c5e3b; margin-bottom: 14px; }
         .login-card h2 { color: #1a241d; font-size: 1.3rem; margin-bottom: 6px; }
         .login-card p { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; }
-        .login-field {
-            text-align: right;
-            margin-bottom: 12px;
-        }
-        .login-field label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #2c5e3b;
-            margin-bottom: 5px;
-        }
-        .login-input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #cfdcd3;
-            border-radius: 12px;
-            font-size: 0.96rem;
-            outline: none;
-            background: #f8faf9;
-            direction: ltr;
-            text-align: left;
-        }
+        .login-field { text-align: right; margin-bottom: 12px; }
+        .login-field label { display: block; font-size: 0.85rem; font-weight: 700; color: #2c5e3b; margin-bottom: 5px; }
+        .login-input { width: 100%; padding: 12px 14px; border: 1px solid #cfdcd3; border-radius: 12px; font-size: 0.96rem; outline: none; background: #f8faf9; direction: ltr; text-align: left; }
         .login-input:focus { border-color: #2c5e3b; background: #ffffff; }
-        .btn-login {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            background: #2c5e3b;
-            color: #ffffff;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-            margin-top: 6px;
-        }
+        .btn-login { width: 100%; padding: 12px; border: none; border-radius: 12px; background: #2c5e3b; color: #ffffff; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 6px; }
         .btn-login:hover { background: #21472c; }
         .btn-login:disabled { background: #9ca8a0; cursor: not-allowed; }
         .login-error { color: #e11d48; font-size: 0.86rem; margin-top: 12px; min-height: 20px; font-weight: 600; }
-        .back-store-link {
-            display: inline-block;
-            margin-top: 14px;
-            color: #2c5e3b;
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-        }
+        .back-store-link { display: inline-block; margin-top: 14px; color: #2c5e3b; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
 
-        /* Main Dashboard Layout */
-        #dashboardApp { display: none; padding-bottom: 50px; }
-
-        .dash-header {
-            background: linear-gradient(135deg, #101412, #1c3d27);
-            color: #ffffff;
-            padding: 18px 20px;
-            border-bottom-left-radius: 22px;
-            border-bottom-right-radius: 22px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-        }
-        .dash-header-inner {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .dash-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .dash-brand img {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 2px solid #25D366;
-        }
+        /* Dashboard Layout */
+        #dashboardApp { display: none; padding-bottom: 60px; }
+        .dash-header { background: linear-gradient(135deg, #101412, #1c3d27); color: #ffffff; padding: 18px 20px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
+        .dash-header-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .dash-brand { display: flex; align-items: center; gap: 12px; }
+        .dash-brand img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; border: 2px solid #25D366; }
         .dash-brand h1 { font-size: 1.15rem; color: #ffffff; }
         .dash-brand span { font-size: 0.8rem; color: #a7f3d0; display: block; direction: ltr; text-align: right; }
-
-        .dash-header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .btn-view-store {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 8px 14px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: 0.2s;
-        }
+        .dash-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn-view-store { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
         .btn-view-store:hover { background: #25D366; color: #0b1f12; border-color: #25D366; }
-        .btn-logout {
-            background: #e11d48;
-            color: #ffffff;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+        .btn-logout { background: #e11d48; color: #ffffff; border: none; padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
         .btn-logout:hover { background: #be123c; }
 
-        .container { max-width: 1000px; margin: 24px auto; padding: 0 14px; }
+        .container { max-width: 1040px; margin: 22px auto; padding: 0 14px; }
 
         /* Stats Row */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-        .stat-card {
-            background: #ffffff;
-            border: 1px solid #e2ebe5;
-            border-radius: 16px;
-            padding: 16px 18px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .stat-card span { color: #64748b; font-size: 0.88rem; font-weight: 600; }
-        .stat-card strong { color: #2c5e3b; font-size: 1.55rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+        .stat-card { background: #ffffff; border: 1px solid #e2ebe5; border-radius: 15px; padding: 14px 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.035); display: flex; flex-direction: column; gap: 4px; }
+        .stat-card span { color: #64748b; font-size: 0.82rem; font-weight: 600; }
+        .stat-card strong { color: #2c5e3b; font-size: 1.45rem; }
+        .stat-card.highlight strong { color: #e11d48; }
 
-        /* Form Card */
-        .panel-card {
-            background: #ffffff;
-            border: 1px solid #dfeae3;
-            border-radius: 18px;
-            padding: 22px 20px;
-            margin-bottom: 24px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        /* Dashboard Tabs */
+        .dash-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .dash-tab-btn {
+            flex: 1; min-width: 130px; padding: 11px 14px; border-radius: 14px;
+            border: 1px solid #d5e3da; background: #ffffff; color: #334155;
+            font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.2s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .panel-title {
-            color: #2c5e3b;
-            font-size: 1.12rem;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-        .form-group { margin-bottom: 12px; }
+        .dash-tab-btn.active { background: #2c5e3b; color: #ffffff; border-color: #2c5e3b; box-shadow: 0 6px 16px rgba(44, 94, 59, 0.22); }
+        .tab-badge { background: #e11d48; color: #ffffff; font-size: 0.74rem; padding: 1px 7px; border-radius: 999px; font-weight: 800; display: none; }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.28s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Panel Cards */
+        .panel-card { background: #ffffff; border: 1px solid #dfeae3; border-radius: 18px; padding: 20px 18px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04); }
+        .panel-title { color: #2c5e3b; font-size: 1.1rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .form-group { margin-bottom: 10px; }
         .form-group.full { grid-column: 1 / -1; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c5e3b; font-size: 0.9rem; }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #d0ddd4;
-            background: #f9fbfa;
-            color: #1f2933;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            outline: none;
-        }
-        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-            border-color: #2c5e3b;
-            background: #ffffff;
-        }
-        .btn-submit {
-            background: #2c5e3b;
-            color: #ffffff;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: bold;
-            width: 100%;
-            font-size: 1rem;
-            transition: 0.2s;
-        }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c5e3b; font-size: 0.88rem; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #d0ddd4; background: #f9fbfa; color: #1f2933; border-radius: 10px; font-size: 0.94rem; outline: none; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #2c5e3b; background: #ffffff; }
+        .btn-submit { background: #2c5e3b; color: #ffffff; padding: 12px; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1rem; transition: 0.2s; }
         .btn-submit:hover { background: #21472c; }
         .btn-submit:disabled { background: #9ca8a0; cursor: not-allowed; }
 
         /* Filter Bar */
-        .filter-bar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-        .filter-bar input, .filter-bar select {
-            padding: 10px 14px;
-            border: 1px solid #d0ddd4;
-            background: #ffffff;
-            color: #1f2933;
-            border-radius: 12px;
-            font-size: 0.92rem;
-            outline: none;
-        }
+        .filter-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .filter-bar input, .filter-bar select { padding: 10px 14px; border: 1px solid #d0ddd4; background: #ffffff; color: #1f2933; border-radius: 12px; font-size: 0.92rem; outline: none; }
         .filter-bar input { flex: 1; min-width: 180px; }
-        .filter-bar select { min-width: 160px; }
+        .filter-bar select { min-width: 155px; }
 
         /* Admin Products Grid */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .product-card { position: relative; background: #ffffff; border: 1px solid #e2ebe5; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04); }
+        .product-card.is-out { border-color: #fecdd3; background: #fffafa; }
+        .product-img-wrapper { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 165px; background: #ffffff; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate; }
+        .product-img-wrapper::after { content: ''; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 12px 6px #ffffff; pointer-events: none; }
+        .product-card img { width: 100%; height: 100%; object-fit: contain; filter: brightness(1.09) contrast(1.14); mix-blend-mode: multiply; }
+        .prod-meta-row { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
+        .prod-cat-badge { background: #ebf7ef; color: #2c5e3b; border: 1px solid #cce7d5; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+        .prod-tag-badge { background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+        .product-card h4 { text-align: center; font-size: 0.96rem; color: #1a241d; word-break: break-word; }
+        .price-line { text-align: center; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .price-line .old { color: #94a3b8; font-size: 0.82rem; text-decoration: line-through; }
+        .price-line .cur { color: #15803d; font-weight: 800; font-size: 0.94rem; }
+
+        .btn-stock-toggle {
+            width: 100%; padding: 7px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; border: 1px solid; transition: 0.2s;
         }
-        .product-card {
-            background: #ffffff;
-            border: 1px solid #e2ebe5;
-            border-radius: 16px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-        }
-        .product-img-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            max-height: 170px;
-            background: #ffffff;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            isolation: isolate;
-        }
-        .product-img-wrapper::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 12px;
-            box-shadow: inset 0 0 12px 6px #ffffff;
-            pointer-events: none;
-        }
-        .product-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: brightness(1.09) contrast(1.14);
-            mix-blend-mode: multiply;
-        }
-        .prod-cat-badge {
-            display: inline-block;
-            background: #ebf7ef;
-            color: #2c5e3b;
-            border: 1px solid #cce7d5;
-            padding: 2px 9px;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            align-self: center;
-        }
-        .product-card h4 {
-            text-align: center;
-            font-size: 0.98rem;
-            color: #1a241d;
-            word-break: break-word;
-        }
-        .product-card .price {
-            text-align: center;
-            color: #15803d;
-            font-weight: 800;
-            font-size: 0.94rem;
-        }
-        .card-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            padding-top: 8px;
-            border-top: 1px solid #eef3f0;
-        }
-        .btn-edit, .btn-delete {
-            border: none;
-            padding: 8px 6px;
-            border-radius: 10px;
-            font-size: 0.84rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+        .btn-stock-toggle.in-stock { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .btn-stock-toggle.out-stock { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+        .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 6px; border-top: 1px solid #eef3f0; }
+        .btn-edit, .btn-delete { border: none; padding: 8px 6px; border-radius: 10px; font-size: 0.82rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
         .btn-edit { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
         .btn-edit:hover { background: #f59e0b; color: #ffffff; }
         .btn-delete { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
         .btn-delete:hover { background: #e11d48; color: #ffffff; }
 
+        /* Orders List */
+        .orders-list { display: flex; flex-direction: column; gap: 14px; }
+        .order-card { background: #f9fbfa; border: 1px solid #dce8e0; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+        .order-card.status-new { border-right: 5px solid #e11d48; background: #fffdfd; }
+        .order-card.status-shipping { border-right: 5px solid #f59e0b; }
+        .order-card.status-delivered { border-right: 5px solid #16a34a; }
+        .order-card.status-cancelled { border-right: 5px solid #64748b; opacity: 0.75; }
+
+        .order-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #e6eee9; padding-bottom: 8px; }
+        .order-cust-name { font-size: 1.02rem; font-weight: 800; color: #1a241d; }
+        .order-date { font-size: 0.8rem; color: #64748b; }
+        .order-info-grid { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: #334155; }
+        .order-info-grid a { color: #2c5e3b; font-weight: 700; text-decoration: none; }
+        .order-items-box { background: #ffffff; border: 1px solid #e5ede8; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; }
+        .order-item-line { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #edf2ef; }
+        .order-item-line:last-child { border-bottom: none; }
+        .order-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+        .order-total-tag { font-weight: 800; color: #15803d; font-size: 1rem; }
+        .order-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .order-status-select { padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd9d0; font-weight: 700; font-size: 0.84rem; background: #ffffff; cursor: pointer; }
+        .btn-order-del { background: #ffe4e6; color: #be123c; border: none; padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+        .btn-order-del:hover { background: #e11d48; color: #ffffff; }
+
+        /* Announcement Toggle Switch */
+        .switch-row { display: flex; align-items: center; justify-content: space-between; background: #f6faf7; border: 1px solid #dce9e0; padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; }
+        .switch-row label { font-weight: 700; color: #1f2933; font-size: 0.94rem; }
+        .toggle-check { width: 22px; height: 22px; accent-color: #2c5e3b; cursor: pointer; }
+        .offer-preview { background: linear-gradient(90deg, #1b4332, #2c5e3b); color: #ffffff; padding: 10px 14px; border-radius: 10px; text-align: center; font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; }
+
         /* Edit Modal */
-        #editProductModal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 20, 0.65);
-            backdrop-filter: blur(4px);
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-        .edit-modal-box {
-            background: #ffffff;
-            width: 100%;
-            max-width: 480px;
-            border-radius: 18px;
-            padding: 22px 20px;
-            max-height: 92vh;
-            overflow-y: auto;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-        }
+        #editProductModal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 20, 0.65); backdrop-filter: blur(4px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; }
+        .edit-modal-box { background: #ffffff; width: 100%; max-width: 500px; border-radius: 18px; padding: 22px 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22); }
         .edit-modal-box h3 { color: #2c5e3b; text-align: center; margin-bottom: 16px; }
         .edit-modal-actions { display: flex; gap: 10px; margin-top: 14px; }
-        .btn-cancel-edit {
-            background: #e2e8e4;
-            color: #1f2933;
-            border: none;
-            padding: 12px 18px;
-            border-radius: 12px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+        .btn-cancel-edit { background: #e2e8e4; color: #1f2933; border: none; padding: 12px 18px; border-radius: 12px; font-weight: bold; cursor: pointer; }
 
-        /* Toast Notification */
-        #toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(90px);
-            background: #121c16;
-            color: #ffffff;
-            padding: 11px 22px;
-            border-radius: 999px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-            border: 1px solid #25D366;
-            opacity: 0;
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            z-index: 20000;
-            pointer-events: none;
-        }
-        #toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
+        /* Toast */
+        #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px); background: #121c16; color: #ffffff; padding: 11px 22px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); border: 1px solid #25D366; opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; z-index: 20000; pointer-events: none; }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        @media (max-width: 600px) {
+        @media (max-width: 680px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .form-grid { grid-template-columns: 1fr; }
             .products-grid { gap: 10px; }
             .product-img-wrapper { max-height: 135px; }
@@ -425,13 +169,11 @@
 </head>
 <body>
 
-    <!-- Initial Auth Check Screen -->
     <div id="authLoading">
         <div class="spinner"></div>
         <div>پشکنینی هەژماری بەڕێوەبەر...</div>
     </div>
 
-    <!-- Secure Firebase Login Screen -->
     <div id="loginScreen">
         <div class="login-card">
             <img src="msh.logo.jpg" alt="نوێبوونەوە">
@@ -453,7 +195,6 @@
         </div>
     </div>
 
-    <!-- Main Dashboard -->
     <div id="dashboardApp">
         <header class="dash-header">
             <div class="dash-header-inner">
@@ -472,10 +213,19 @@
         </header>
 
         <div class="container">
+            <!-- Stats Row -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <span>کۆی بەرهەمەکان</span>
                     <strong id="statTotalProducts">0</strong>
+                </div>
+                <div class="stat-card highlight">
+                    <span>داواکارییە نوێیەکان</span>
+                    <strong id="statNewOrders">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>بەرهەمە نەماوەکان</span>
+                    <strong id="statOutOfStock">0</strong>
                 </div>
                 <div class="stat-card">
                     <span>بەشە چالاکەکان</span>
@@ -483,68 +233,124 @@
                 </div>
             </div>
 
-            <!-- Add Product Form -->
-            <div class="panel-card">
-                <h2 class="panel-title">➕ زیادکردنی بەرهەمی نوێ</h2>
-                <form id="productForm">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>ناوی بەرهەم:</label>
-                            <input type="text" id="pName" required placeholder="ناوی بەرهەم بنووسە...">
-                        </div>
-                        <div class="form-group">
-                            <label>بەش:</label>
-                            <select id="pCategory">
-                                <option value="زەیت">زەیت</option>
-                                <option value="سرکە">سرکە</option>
-                                <option value="سابوون">سابوون</option>
-                                <option value="ئاوتکەکان">ئاوتکەکان</option>
-                                <option value="جوانکاری">جوانکاری</option>
-                                <option value="کەرەی چەرەزات">کەرەی چەرەزات</option>
-                                <option value="چارەسەری سروشتی">چارەسەری سروشتی</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>نرخ:</label>
-                            <input type="text" id="pPrice" required placeholder="بۆ نموونە: 25.000 هەزار">
-                        </div>
-                        <div class="form-group">
-                            <label>هەڵبژاردنی وێنەی بەرهەم:</label>
-                            <input type="file" id="pImgFile" accept="image/*">
-                        </div>
-                        <div class="form-group full">
-                            <label>سوودەکان و شێوازی بەکارهێنان:</label>
-                            <textarea id="pBenefits" rows="3" required placeholder="سوودەکانی بەرهەمەکە بنووسە..."></textarea>
-                        </div>
-                    </div>
-                    <button type="submit" id="btnSaveProd" class="btn-submit">سەیفکردنی بەرهەم</button>
-                </form>
+            <!-- Navigation Tabs -->
+            <div class="dash-tabs">
+                <button class="dash-tab-btn active" onclick="switchTab('productsTab', this)">📦 بەرهەمەکان</button>
+                <button class="dash-tab-btn" onclick="switchTab('ordersTab', this)">🛍️ داواکارییەکان <span class="tab-badge" id="ordersTabBadge">0</span></button>
+                <button class="dash-tab-btn" onclick="switchTab('offerTab', this)">📢 شریتی ئۆفەر</button>
             </div>
 
-            <!-- Manage Products -->
-            <div class="panel-card">
-                <h2 class="panel-title">📦 بەڕێوەبردن و دەستکاریکردنی بەرهەمەکان</h2>
-                <div class="filter-bar">
-                    <input type="text" id="dashSearch" placeholder="گەڕان لە ناو بەرهەمەکان..." oninput="renderDashboardProducts()">
-                    <select id="dashCategoryFilter" onchange="renderDashboardProducts()">
-                        <option value="هەمووی">هەموو بەشەکان</option>
-                        <option value="زەیت">زەیت</option>
-                        <option value="سرکە">سرکە</option>
-                        <option value="سابوون">سابوون</option>
-                        <option value="ئاوتکەکان">ئاوتکەکان</option>
-                        <option value="جوانکاری">جوانکاری</option>
-                        <option value="کەرەی چەرەزات">کەرەی چەرەزات</option>
-                        <option value="چارەسەری سروشتی">چارەسەری سروشتی</option>
-                    </select>
+            <!-- TAB 1: PRODUCTS -->
+            <div id="productsTab" class="tab-panel active">
+                <div class="panel-card">
+                    <h2 class="panel-title">➕ زیادکردنی بەرهەمی نوێ</h2>
+                    <form id="productForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>ناوی بەرهەم:</label>
+                                <input type="text" id="pName" required placeholder="ناوی بەرهەم بنووسە...">
+                            </div>
+                            <div class="form-group">
+                                <label>بەش:</label>
+                                <select id="pCategory">
+                                    <option value="زەیت">زەیت</option>
+                                    <option value="سرکە">سرکە</option>
+                                    <option value="سابوون">سابوون</option>
+                                    <option value="ئاوتکەکان">ئاوتکەکان</option>
+                                    <option value="جوانکاری">جوانکاری</option>
+                                    <option value="کەرەی چەرەزات">کەرەی چەرەزات</option>
+                                    <option value="چارەسەری سروشتی">چارەسەری سروشتی</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>نرخی ئێستا:</label>
+                                <input type="text" id="pPrice" required placeholder="بۆ نموونە: 20.000 دینار">
+                            </div>
+                            <div class="form-group">
+                                <label>نرخی پێش داشکاندن (ئارەزوومەندانە):</label>
+                                <input type="text" id="pOldPrice" placeholder="بۆ نموونە: 25.000 دینار">
+                            </div>
+                            <div class="form-group">
+                                <label>نیشانەی تایبەت (ئارەزوومەندانە):</label>
+                                <select id="pBadge">
+                                    <option value="">بێ نیشانە</option>
+                                    <option value="bestseller">🔥 پڕفرۆشترین</option>
+                                    <option value="new">✨ نوێترین</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>هەڵبژاردنی وێنەی بەرهەم:</label>
+                                <input type="file" id="pImgFile" accept="image/*">
+                            </div>
+                            <div class="form-group full">
+                                <label>سوودەکان و شێوازی بەکارهێنان:</label>
+                                <textarea id="pBenefits" rows="3" required placeholder="سوودەکانی بەرهەمەکە بنووسە..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" id="btnSaveProd" class="btn-submit">سەیفکردنی بەرهەم</button>
+                    </form>
                 </div>
-                <div class="products-grid" id="dashProductsGrid">
-                    <p style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 20px;">چاوەڕوان بە، بەرهەمەکان باردەبن...</p>
+
+                <div class="panel-card">
+                    <h2 class="panel-title">📦 بەڕێوەبردن و دەستکاریکردنی بەرهەمەکان</h2>
+                    <div class="filter-bar">
+                        <input type="text" id="dashSearch" placeholder="گەڕان لە ناو بەرهەمەکان..." oninput="renderDashboardProducts()">
+                        <select id="dashCategoryFilter" onchange="renderDashboardProducts()">
+                            <option value="هەمووی">هەموو بەشەکان</option>
+                            <option value="زەیت">زەیت</option>
+                            <option value="سرکە">سرکە</option>
+                            <option value="سابوون">سابوون</option>
+                            <option value="ئاوتکەکان">ئاوتکەکان</option>
+                            <option value="جوانکاری">جوانکاری</option>
+                            <option value="کەرەی چەرەزات">کەرەی چەرەزات</option>
+                            <option value="چارەسەری سروشتی">چارەسەری سروشتی</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="dashProductsGrid">
+                        <p style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 20px;">چاوەڕوان بە، بەرهەمەکان باردەبن...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ORDERS -->
+            <div id="ordersTab" class="tab-panel">
+                <div class="panel-card">
+                    <h2 class="panel-title">🛍️ تۆماری داواکارییەکانی کڕیاران</h2>
+                    <div class="filter-bar">
+                        <select id="orderStatusFilter" onchange="renderOrders()">
+                            <option value="all">هەموو داواکارییەکان</option>
+                            <option value="new">🔴 تەنها نوێیەکان</option>
+                            <option value="shipping">🚚 لە ڕێگادایە</option>
+                            <option value="delivered">✅ گەیشتووە</option>
+                            <option value="cancelled">❌ هەڵوەشاوە</option>
+                        </select>
+                    </div>
+                    <div class="orders-list" id="ordersList">
+                        <p style="text-align: center; color: #64748b; padding: 20px;">چاوەڕوان بە...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: ANNOUNCEMENT / OFFER BANNER -->
+            <div id="offerTab" class="tab-panel">
+                <div class="panel-card">
+                    <h2 class="panel-title">📢 شریتی ئۆفەر و ڕاگەیاندنی سەرەوەی فرۆشگا</h2>
+                    <div class="switch-row">
+                        <label for="offerActiveToggle">پیشاندانی شریتی ئۆفەر لەسەر فرۆشگا</label>
+                        <input type="checkbox" id="offerActiveToggle" class="toggle-check">
+                    </div>
+                    <div class="form-group">
+                        <label>دەقی ئۆفەرەکە:</label>
+                        <input type="text" id="offerTextInput" placeholder="بۆ نموونە: بە کڕینی هەر ٢ زەیت، سابوونێکی سروشتی بە دیاری وەربگرە!" oninput="updateOfferPreview()">
+                    </div>
+                    <div class="offer-preview" id="offerPreview">پێشبینینی شریتی ئۆفەر لێرە دەردەکەوێت...</div>
+                    <button type="button" id="btnSaveOffer" class="btn-submit" onclick="saveAnnouncement()">سەیفکردنی شریتی ئۆفەر</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Edit Modal -->
+    <!-- Edit Product Modal -->
     <div id="editProductModal" onclick="closeEditModal()">
         <div class="edit-modal-box" onclick="event.stopPropagation()">
             <h3>✏️ دەستکاریکردنی بەرهەم</h3>
@@ -566,9 +372,23 @@
                         <option value="چارەسەری سروشتی">چارەسەری سروشتی</option>
                     </select>
                 </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>نرخی ئێستا:</label>
+                        <input type="text" id="editPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نرخی پێش داشکاندن:</label>
+                        <input type="text" id="editOldPrice" placeholder="بەتاڵ جێبهێڵە ئەگەر داشکاندن نەبێت">
+                    </div>
+                </div>
                 <div class="form-group">
-                    <label>نرخ:</label>
-                    <input type="text" id="editPrice" required>
+                    <label>نیشانەی تایبەت:</label>
+                    <select id="editBadge">
+                        <option value="">بێ نیشانە</option>
+                        <option value="bestseller">🔥 پڕفرۆشترین</option>
+                        <option value="new">✨ نوێترین</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label>سوودەکان:</label>
@@ -588,7 +408,7 @@
 
     <div id="toast"></div>
 
-    <!-- Firebase SDK (App + Auth + Realtime Database) -->
+    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -610,6 +430,7 @@
         const db = firebase.database();
 
         let products = [];
+        let orders = [];
         let toastTimer = null;
 
         function showToast(message) {
@@ -620,32 +441,27 @@
             toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
         }
 
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.dash-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
         function formatFirebaseError(err) {
             const code = err.code || '';
-            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-                return 'ئیمەیڵ یان پاسۆردەکە هەڵەیە!';
-            }
-            if (code === 'auth/invalid-email') {
-                return 'شێوازی ئیمەیڵەکە دروست نییە!';
-            }
-            if (code === 'auth/too-many-requests') {
-                return 'هەوڵی زۆرت داوە، تکایە چەند خولەکێک چاوەڕوان بە و دووبارە هەوڵ بدەرەوە.';
-            }
-            if (code === 'auth/network-request-failed') {
-                return 'کێشە لە هێڵی ئینتەرنێت هەیە، تکایە پشکنینی بۆ بکە.';
-            }
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'ئیمەیڵ یان پاسۆردەکە هەڵەیە!';
+            if (code === 'auth/invalid-email') return 'شێوازی ئیمەیڵەکە دروست نییە!';
+            if (code === 'auth/too-many-requests') return 'هەوڵی زۆرت داوە، چەند خولەکێک چاوەڕوان بە.';
             return 'هەڵە ڕوویدا: ' + (err.message || code);
         }
 
         function formatDbError(err) {
             const msg = String(err.message || err.code || '');
-            if (msg.toLowerCase().includes('permission_denied') || msg.toLowerCase().includes('permission denied')) {
-                return 'دەسەڵاتی گۆڕانکاری ڕەتکرایەوە! دڵنیابە لە تابی Rulesـی Firebase کۆدی User UIDـی ئەم هەژمارەت بە دروستی داناوە.';
-            }
+            if (msg.toLowerCase().includes('permission')) return 'دەسەڵات ڕەتکرایەوە! دڵنیابە یاساکانی Rulesـت لە Firebase بە دروستی Publish کردووە.';
             return 'هەڵە: ' + msg;
         }
 
-        // Listen to Firebase Auth State
         auth.onAuthStateChanged((user) => {
             document.getElementById('authLoading').style.display = 'none';
             if (user) {
@@ -653,25 +469,26 @@
                 document.getElementById('dashboardApp').style.display = 'block';
                 document.getElementById('adminEmailDisplay').innerText = user.email || 'بەڕێوەبەر';
                 fetchProducts();
+                fetchOrders();
+                fetchAnnouncement();
             } else {
                 db.ref('products').off();
+                db.ref('orders').off();
+                db.ref('settings/announcement').off();
                 document.getElementById('dashboardApp').style.display = 'none';
                 document.getElementById('loginScreen').style.display = 'flex';
             }
         });
 
-        // Login Form Submit
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const email = document.getElementById('adminEmailInput').value.trim();
             const password = document.getElementById('adminPassInput').value;
             const errEl = document.getElementById('loginError');
             const btn = document.getElementById('btnLogin');
-
             errEl.innerText = '';
             btn.disabled = true;
             btn.innerText = 'چاوەڕوان بە...';
-
             try {
                 await auth.signInWithEmailAndPassword(email, password);
                 this.reset();
@@ -684,11 +501,7 @@
         });
 
         async function logoutAdmin() {
-            try {
-                await auth.signOut();
-            } catch (err) {
-                alert('هەڵە لە چوونەدەرەوە: ' + err.message);
-            }
+            await auth.signOut();
         }
 
         function compressImage(file, maxWidth = 600, quality = 0.78) {
@@ -700,14 +513,9 @@
                     img.src = event.target.result;
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-                        if (width > maxWidth) {
-                            height = Math.round((height * maxWidth) / width);
-                            width = maxWidth;
-                        }
-                        canvas.width = width;
-                        canvas.height = height;
+                        let width = img.width, height = img.height;
+                        if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
+                        canvas.width = width; canvas.height = height;
                         const ctx = canvas.getContext('2d');
                         ctx.fillStyle = '#ffffff';
                         ctx.fillRect(0, 0, width, height);
@@ -720,50 +528,54 @@
             });
         }
 
+        // --- PRODUCTS ---
         function fetchProducts() {
             db.ref('products').off();
             db.ref('products').on('value', (snapshot) => {
                 const data = snapshot.val();
-                if (data) {
-                    products = Object.keys(data).map(key => ({
-                        id: key,
-                        ...data[key]
-                    })).reverse();
-                } else {
-                    products = [];
-                }
+                products = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
                 updateStats();
                 renderDashboardProducts();
             }, (error) => {
-                document.getElementById('dashProductsGrid').innerHTML =
-                    `<p style="grid-column: 1 / -1; text-align: center; color: #e11d48;">هەڵە لە پەیوەستبوون بە Firebase: ${error.message}</p>`;
+                document.getElementById('dashProductsGrid').innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #e11d48;">${formatDbError(error)}</p>`;
             });
         }
 
         function updateStats() {
             document.getElementById('statTotalProducts').innerText = products.length;
+            document.getElementById('statOutOfStock').innerText = products.filter(p => p.outOfStock === true).length;
             const uniqueCats = new Set(products.map(p => p.category).filter(Boolean));
             document.getElementById('statTotalCategories').innerText = uniqueCats.size;
+
+            const newOrdersCount = orders.filter(o => (o.status || 'new') === 'new').length;
+            document.getElementById('statNewOrders').innerText = newOrdersCount;
+            const badge = document.getElementById('ordersTabBadge');
+            if (newOrdersCount > 0) {
+                badge.innerText = newOrdersCount;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
         }
 
         document.getElementById('productForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('btnSaveProd');
             btn.disabled = true;
-
             try {
                 const file = document.getElementById('pImgFile').files[0];
                 const imgSrc = file ? await compressImage(file) : 'msh.logo.jpg';
-
                 const newProduct = {
                     name: document.getElementById('pName').value.trim(),
                     category: document.getElementById('pCategory').value,
                     price: document.getElementById('pPrice').value.trim(),
+                    oldPrice: document.getElementById('pOldPrice').value.trim(),
+                    badge: document.getElementById('pBadge').value,
+                    outOfStock: false,
                     benefits: document.getElementById('pBenefits').value.trim(),
                     img: imgSrc,
                     createdAt: Date.now()
                 };
-
                 await db.ref('products').push(newProduct);
                 this.reset();
                 showToast('✅ بەرهەمەکە بە سەرکەوتوویی زیادکرا!');
@@ -774,6 +586,15 @@
             }
         });
 
+        async function toggleOutOfStock(id, currentState) {
+            try {
+                await db.ref('products/' + id).update({ outOfStock: !currentState });
+                showToast(!currentState ? '⛔ بەرهەمەکە کرایە «نەماوە»' : '✅ بەرهەمەکە کرایەوە «بەردەستە»');
+            } catch (err) {
+                alert(formatDbError(err));
+            }
+        }
+
         function renderDashboardProducts() {
             const grid = document.getElementById('dashProductsGrid');
             const query = document.getElementById('dashSearch').value.toLowerCase();
@@ -783,8 +604,7 @@
             if (query) {
                 filtered = filtered.filter(p =>
                     (p.name || '').toLowerCase().includes(query) ||
-                    (p.price || '').toLowerCase().includes(query) ||
-                    (p.benefits || '').toLowerCase().includes(query)
+                    (p.price || '').toLowerCase().includes(query)
                 );
             }
 
@@ -796,15 +616,26 @@
 
             filtered.forEach(p => {
                 const validImg = (p.img && p.img.trim() !== '') ? p.img : 'msh.logo.jpg';
+                const isOut = p.outOfStock === true;
+                const badgeText = p.badge === 'bestseller' ? '🔥 پڕفرۆشترین' : (p.badge === 'new' ? '✨ نوێترین' : '');
                 const card = document.createElement('div');
-                card.className = 'product-card';
+                card.className = 'product-card' + (isOut ? ' is-out' : '');
                 card.innerHTML = `
                     <div class="product-img-wrapper">
                         <img src="${validImg}" alt="${p.name}" loading="lazy" onerror="this.src='msh.logo.jpg'">
                     </div>
-                    <span class="prod-cat-badge">${p.category || 'بێ بەش'}</span>
+                    <div class="prod-meta-row">
+                        <span class="prod-cat-badge">${p.category || 'بێ بەش'}</span>
+                        ${badgeText ? `<span class="prod-tag-badge">${badgeText}</span>` : ''}
+                    </div>
                     <h4>${p.name}</h4>
-                    <div class="price">${p.price}</div>
+                    <div class="price-line">
+                        ${p.oldPrice && p.oldPrice.trim() !== '' ? `<span class="old">${p.oldPrice}</span>` : ''}
+                        <span class="cur">${p.price}</span>
+                    </div>
+                    <button class="btn-stock-toggle ${isOut ? 'out-stock' : 'in-stock'}" onclick="toggleOutOfStock('${p.id}', ${isOut})">
+                        ${isOut ? '⛔ نەماوە (کلیک بکە بۆ بەردەستکردن)' : '✅ بەردەستە (کلیک بکە بۆ نەماوە)'}
+                    </button>
                     <div class="card-actions">
                         <button class="btn-edit" onclick="openEditModal('${p.id}')">✏️ دەستکاری</button>
                         <button class="btn-delete" onclick="deleteProduct('${p.id}')">🗑️ سڕینەوە</button>
@@ -817,41 +648,37 @@
         function openEditModal(id) {
             const product = products.find(p => p.id === id);
             if (!product) return;
-
             document.getElementById('editId').value = product.id;
             document.getElementById('editName').value = product.name || '';
             const sel = document.getElementById('editCategory');
             const hasCat = Array.from(sel.options).some(o => o.value === product.category);
             sel.value = hasCat ? product.category : 'زەیت';
             document.getElementById('editPrice').value = product.price || '';
+            document.getElementById('editOldPrice').value = product.oldPrice || '';
+            document.getElementById('editBadge').value = product.badge || '';
             document.getElementById('editBenefits').value = product.benefits || '';
             document.getElementById('editImgFile').value = '';
-
             document.getElementById('editProductModal').style.display = 'flex';
         }
 
-        function closeEditModal() {
-            document.getElementById('editProductModal').style.display = 'none';
-        }
+        function closeEditModal() { document.getElementById('editProductModal').style.display = 'none'; }
 
         document.getElementById('editProductForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const id = document.getElementById('editId').value;
             const btn = document.getElementById('btnSaveEdit');
             btn.disabled = true;
-
             try {
                 const updatedData = {
                     name: document.getElementById('editName').value.trim(),
                     category: document.getElementById('editCategory').value,
                     price: document.getElementById('editPrice').value.trim(),
+                    oldPrice: document.getElementById('editOldPrice').value.trim(),
+                    badge: document.getElementById('editBadge').value,
                     benefits: document.getElementById('editBenefits').value.trim()
                 };
-
                 const file = document.getElementById('editImgFile').files[0];
-                if (file) {
-                    updatedData.img = await compressImage(file);
-                }
+                if (file) updatedData.img = await compressImage(file);
 
                 await db.ref('products/' + id).update(updatedData);
                 closeEditModal();
@@ -871,6 +698,124 @@
                 } catch (err) {
                     alert(formatDbError(err));
                 }
+            }
+        }
+
+        // --- ORDERS ---
+        function fetchOrders() {
+            db.ref('orders').off();
+            db.ref('orders').on('value', (snapshot) => {
+                const data = snapshot.val();
+                orders = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
+                updateStats();
+                renderOrders();
+            }, (error) => {
+                document.getElementById('ordersList').innerHTML = `<p style="text-align: center; color: #e11d48; padding: 20px;">${formatDbError(error)}</p>`;
+            });
+        }
+
+        function formatOrderDate(ts) {
+            if (!ts) return '';
+            const d = new Date(ts);
+            return d.toLocaleDateString('en-GB') + ' • ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('ordersList');
+            const filter = document.getElementById('orderStatusFilter').value;
+            let filtered = filter === 'all' ? orders : orders.filter(o => (o.status || 'new') === filter);
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #64748b; padding: 24px;">هێشتا هیچ داواکارییەک لەم بەشەدا نییە.</p>';
+                return;
+            }
+
+            filtered.forEach(o => {
+                const status = o.status || 'new';
+                const itemsHtml = (o.items || []).map(it =>
+                    `<div class="order-item-line"><span>${it.name} × <strong>${it.qty}</strong></span><span style="color:#15803d;">${it.price}</span></div>`
+                ).join('');
+
+                const card = document.createElement('div');
+                card.className = `order-card status-${status}`;
+                card.innerHTML = `
+                    <div class="order-top">
+                        <div class="order-cust-name">👤 ${o.customerName || 'بێ ناو'}</div>
+                        <div class="order-date">${formatOrderDate(o.createdAt)}</div>
+                    </div>
+                    <div class="order-info-grid">
+                        <span>📞 <a href="tel:${o.customerPhone || ''}">${o.customerPhone || ''}</a></span>
+                        <span>📍 ${o.customerAddress || ''}</span>
+                    </div>
+                    <div class="order-items-box">${itemsHtml}</div>
+                    <div class="order-bottom">
+                        <div class="order-total-tag">💰 ${o.totalText || '—'}</div>
+                        <div class="order-controls">
+                            <select class="order-status-select" onchange="updateOrderStatus('${o.id}', this.value)">
+                                <option value="new" ${status === 'new' ? 'selected' : ''}>🔴 داواکاری نوێ</option>
+                                <option value="shipping" ${status === 'shipping' ? 'selected' : ''}>🚚 لە ڕێگادایە</option>
+                                <option value="delivered" ${status === 'delivered' ? 'selected' : ''}>✅ گەیشتووە</option>
+                                <option value="cancelled" ${status === 'cancelled' ? 'selected' : ''}>❌ هەڵوەشاوە</option>
+                            </select>
+                            <button class="btn-order-del" onclick="deleteOrder('${o.id}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function updateOrderStatus(id, newStatus) {
+            try {
+                await db.ref('orders/' + id).update({ status: newStatus });
+                showToast('✅ دۆخی داواکارییەکە نوێکرایەوە!');
+            } catch (err) {
+                alert(formatDbError(err));
+            }
+        }
+
+        async function deleteOrder(id) {
+            if (confirm('دڵنیای لە سڕینەوەی ئەم داواکارییە؟')) {
+                try {
+                    await db.ref('orders/' + id).remove();
+                    showToast('🗑️ داواکارییەکە سڕایەوە.');
+                } catch (err) {
+                    alert(formatDbError(err));
+                }
+            }
+        }
+
+        // --- ANNOUNCEMENT / OFFER BANNER ---
+        function fetchAnnouncement() {
+            db.ref('settings/announcement').off();
+            db.ref('settings/announcement').on('value', (snapshot) => {
+                const data = snapshot.val() || { active: false, text: '' };
+                document.getElementById('offerActiveToggle').checked = !!data.active;
+                document.getElementById('offerTextInput').value = data.text || '';
+                updateOfferPreview();
+            });
+        }
+
+        function updateOfferPreview() {
+            const txt = document.getElementById('offerTextInput').value.trim();
+            document.getElementById('offerPreview').innerText = txt ? ('🎁 ' + txt) : 'پێشبینینی شریتی ئۆفەر لێرە دەردەکەوێت...';
+        }
+
+        async function saveAnnouncement() {
+            const btn = document.getElementById('btnSaveOffer');
+            btn.disabled = true;
+            try {
+                await db.ref('settings/announcement').set({
+                    active: document.getElementById('offerActiveToggle').checked,
+                    text: document.getElementById('offerTextInput').value.trim(),
+                    updatedAt: Date.now()
+                });
+                showToast('✅ شریتی ئۆفەر بە سەرکەوتوویی سەیڤ کرا!');
+            } catch (err) {
+                alert(formatDbError(err));
+            } finally {
+                btn.disabled = false;
             }
         }
     </script>
